@@ -4,7 +4,7 @@ import { Toaster } from "@/components/ui/toaster"
 import I18nProvider from '@/components/I18nProvider';
 
 export const metadata: Metadata = {
-  title: 'CivitasAI',
+  title: 'CivicAI',
   description: 'A revolutionary platform for citizens to report civic issues and for governments to resolve them efficiently.',
 };
 

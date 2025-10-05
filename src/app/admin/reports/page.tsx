@@ -1,20 +1,13 @@
-import { Card, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { Construction } from "lucide-react";
+import { AllReportsContent } from "@/components/admin/AllReportsContent";
 
 export default function AdminReportsPage() {
   return (
-    <div className="flex items-center justify-center h-full">
-      <Card className="w-full max-w-lg text-center">
-        <CardHeader>
-          <div className="mx-auto bg-primary/10 p-4 rounded-full w-fit mb-4">
-            <Construction className="h-10 w-10 text-primary" />
-          </div>
-          <CardTitle>Feature In Development</CardTitle>
-          <CardDescription>
-            The comprehensive reports page is currently under construction. Please check back later!
-          </CardDescription>
-        </CardHeader>
-      </Card>
+    <div className="space-y-6">
+      <h1 className="font-headline text-3xl font-bold tracking-tight">All Issue Reports</h1>
+      <p className="text-muted-foreground">
+        Browse, filter, and manage all submitted issue reports from a single place.
+      </p>
+      <AllReportsContent />
     </div>
   );
 }
