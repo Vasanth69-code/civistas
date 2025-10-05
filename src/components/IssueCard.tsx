@@ -46,7 +46,7 @@ export function IssueCard({ issue, userRole = 'citizen', onStatusChange }: Issue
   const [upvotes, setUpvotes] = useState(issue.upvotes);
   const [vote, setVote] = useState<'up' | 'down' | null>(null);
   const [isCommentSheetOpen, setIsCommentSheetOpen] = useState(false);
-  const [commentsCount, setCommentsCount] = useState(issue.commentsCount);
+  const [commentsCount, setCommentsCount] = useState(issue.comments.length);
   const [reportedAtTitle, setReportedAtTitle] = useState('');
   const [showConfirmation, setShowConfirmation] = useState(false);
   const [pendingStatus, setPendingStatus] = useState<IssueReport['status'] | null>(null);
@@ -135,10 +135,12 @@ export function IssueCard({ issue, userRole = 'citizen', onStatusChange }: Issue
                   <CategoryIcon className="h-4 w-4" />
                   <span>{issue.category}</span>
                 </div>
-                <div className="flex items-center gap-1">
-                  <Building className="h-4 w-4" />
-                  <span>{issue.department}</span>
-                </div>
+                {issue.department && (
+                  <div className="flex items-center gap-1">
+                    <Building className="h-4 w-4" />
+                    <span>{issue.department}</span>
+                  </div>
+                )}
                 <div className="flex items-center gap-1">
                   <MapPin className="h-4 w-4" />
                   <span>{issue.location}</span>

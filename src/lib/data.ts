@@ -65,7 +65,7 @@ export const mockIssues: Issue[] = [
 
 export const userReports = mockIssues.slice(0, 2);
 
-export const issueReports: IssueReport[] = [
+export let issueReports: IssueReport[] = [
     {
       id: 'ISS-001',
       title: 'Large Pothole on Main St',
@@ -85,6 +85,8 @@ export const issueReports: IssueReport[] = [
         { id: 'c1', author: 'Mark', avatarUrl: 'https://picsum.photos/seed/avatar2/100/100', avatarHint: 'person portrait', text: 'I hit this yesterday, almost blew my tire!', createdAt: '2024-07-16T10:00:00Z' },
         { id: 'c2', author: 'Sarah', avatarUrl: 'https://picsum.photos/seed/avatar3/100/100', avatarHint: 'person portrait', text: 'Thanks for reporting, Jane!', createdAt: '2024-07-16T11:30:00Z' },
       ],
+      category: 'Pothole',
+      department: 'Public Works',
     },
     {
       id: 'ISS-002',
@@ -102,6 +104,8 @@ export const issueReports: IssueReport[] = [
       description: 'The public garbage can at the park entrance has been overflowing for days. It is attracting pests.',
       upvotes: 15,
       comments: [],
+      category: 'Garbage',
+      department: 'Sanitation',
     },
     {
       id: 'ISS-003',
@@ -121,6 +125,8 @@ export const issueReports: IssueReport[] = [
       comments: [
         { id: 'c3', author: 'David', avatarUrl: 'https://picsum.photos/seed/avatar4/100/100', avatarHint: 'person portrait', text: 'It\'s been out for 3 days now.', createdAt: '2024-07-23T09:00:00Z' },
       ],
+      category: 'Streetlight',
+      department: 'Public Works',
     },
     {
         id: 'ISS-004',
@@ -138,6 +144,8 @@ export const issueReports: IssueReport[] = [
         description: 'The traffic light is stuck on red for northbound traffic, causing major delays.',
         upvotes: 42,
         comments: [],
+        category: 'Traffic',
+        department: 'Transportation',
     },
     {
         id: 'ISS-005',
@@ -155,8 +163,15 @@ export const issueReports: IssueReport[] = [
         description: 'A fire hydrant is continuously leaking a large amount of water onto the street.',
         upvotes: 11,
         comments: [],
+        category: 'Water',
+        department: 'Water Department',
     },
   ];
+
+  export const addIssueReport = (report: IssueReport) => {
+    issueReports.unshift(report);
+  };
+
 
   export const mockUserProfile: UserProfile = {
     id: 'user-001',

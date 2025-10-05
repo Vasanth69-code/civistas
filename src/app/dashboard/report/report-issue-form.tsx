@@ -19,11 +19,12 @@ import { Badge } from "@/components/ui/badge";
 import { Bot, Loader2, Upload } from "lucide-react";
 import { GoogleMapsLocation, LocationData } from "@/components/GoogleMapsLocation";
 import { LiveCapture } from "@/components/LiveCapture";
+import { addIssueReport } from "@/lib/data";
 
 const formSchema = z.object({
   title: z.string().min(5, "Title must be at least 5 characters."),
   description: z.string().min(10, "Description must be at least 10 characters."),
-  location: z.custom<LocationData>(),
+  location: z.custom<LocationData>().refine(val => val, { message: "Location is required." }),
   severity: z.enum(["Low", "Medium", "High", "Critical"]),
 });
 
@@ -99,12 +100,39 @@ export default function ReportIssueForm() {
   };
   
   const onSubmit = (values: z.infer<typeof formSchema>) => {
-    console.log("Form Submitted:", values);
+    if (!imageDataUri || !aiResult) {
+      toast({
+        title: "Missing Information",
+        description: "Please upload and analyze an image before submitting.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    const newReport = {
+      ...values,
+      id: `ISS-${Date.now()}`,
+      status: 'Reported' as const,
+      reportedAt: new Date().toISOString(),
+      reporter: 'Jane Doe', // Placeholder
+      imageUrl: imageDataUri,
+      imageHint: aiResult.tags?.join(' ') || 'civic issue',
+      latitude: values.location.latitude ?? 0,
+      longitude: values.location.longitude ?? 0,
+      location: values.location.address,
+      upvotes: 0,
+      comments: [],
+      category: aiResult.issueType as any || 'Other',
+      department: 'Unassigned', // This could be set by another flow
+    };
+
+    addIssueReport(newReport);
+    
     toast({
         title: "Report Submitted!",
         description: "Thank you for helping improve your community.",
     });
-    router.push('/dashboard');
+    router.push('/dashboard/issues');
   };
 
   return (
@@ -137,7 +165,7 @@ export default function ReportIssueForm() {
                   </div>
                   <div className="flex items-center gap-2">
                     <LiveCapture onCapture={handleLiveCapture} />
-                     <Button onClick={handleAnalyze} disabled={!imagePreview || isAnalyzing} className="w-full">
+                     <Button type="button" onClick={handleAnalyze} disabled={!imagePreview || isAnalyzing} className="w-full">
                       {isAnalyzing ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Bot className="mr-2 h-4 w-4" />}
                       {isAnalyzing ? "Analyzing..." : "Analyze with AI"}
                     </Button>
