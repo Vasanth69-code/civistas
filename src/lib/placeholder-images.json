@@ -1,3 +1,58 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "hero",
+      "description": "A vibrant cityscape at dusk, representing a modern and connected community.",
+      "imageUrl": "https://images.unsplash.com/photo-1506606401543-2e73709cebb4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxjaXR5c2NhcGUlMjBuaWdodHxlbnwwfHx8fDE3NTk1NDA2NDl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "cityscape night"
+    },
+    {
+      "id": "pothole",
+      "description": "A large pothole on a city street, posing a hazard to vehicles.",
+      "imageUrl": "https://images.unsplash.com/photo-1666114115987-4e27db2676d4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxwb3Rob2xlJTIwcm9hZHxlbnwwfHx8fDE3NTk2MzEzODN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "pothole road"
+    },
+    {
+      "id": "garbage",
+      "description": "An overflowing public garbage can on a sidewalk.",
+      "imageUrl": "https://images.unsplash.com/photo-1730303907594-eaef5ba0bc6b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxnYXJiYWdlJTIwc3RyZWV0fGVufDB8fHx8MTc1OTYyMDQyNnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "garbage street"
+    },
+    {
+      "id": "streetlight",
+      "description": "A broken streetlight during the evening.",
+      "imageUrl": "https://images.unsplash.com/photo-1629890113575-0a0c33b43e76?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxicm9rZW4lMjBzdHJlZXRsaWdodHxlbnwwfHx8fDE3NTk2MjA0MjZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "broken streetlight"
+    },
+    {
+      "id": "traffic",
+      "description": "A malfunctioning traffic light causing congestion.",
+      "imageUrl": "https://images.unsplash.com/photo-1619059558110-c45be64b73ae?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHx0cmFmZmljJTIwbGlnaHR8ZW58MHx8fHwxNzU5NjIwNDI2fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "traffic light"
+    },
+    {
+      "id": "water",
+      "description": "A leaking water pipe on a public street.",
+      "imageUrl": "https://images.unsplash.com/photo-1560673429-b9b9338a360a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHx3YXRlciUyMGxlYWt8ZW58MHx8fHwxNzU5NTg4NjUxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "water leak"
+    },
+    {
+      "id": "user-avatar-1",
+      "description": "Avatar for a user.",
+      "imageUrl": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxwZXJzb24lMjBwb3J0cmFpdHxlbnwwfHx8fDE3NTk2MjQ1ODZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "person portrait"
+    },
+    {
+      "id": "user-avatar-2",
+      "description": "Avatar for another user.",
+      "imageUrl": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxwZXJzb24lMjBwb3J0cmFpdHxlbnwwfHx8fDE3NTk2MjQ1ODZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "person portrait"
+    },
+    {
+      "id": "user-avatar-3",
+      "description": "Avatar for a third user.",
+      "imageUrl": "https://images.unsplash.com/photo-1535643302794-19c3804b874b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxwZXJzb24lMjBwb3J0cmFpdHxlbnwwfHx8fDE3NTk2MjQ1ODZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "person portrait"
+    }
+  ]
 }

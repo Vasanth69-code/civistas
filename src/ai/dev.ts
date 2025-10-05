@@ -1,1 +1,7 @@
-// Flows will be imported for their side effects in this file.
+import { config } from 'dotenv';
+config();
+
+import '@/ai/flows/suggest-issue-severity.ts';
+import '@/ai/flows/tag-civic-issue.ts';
+import '@/ai/flows/generate-issue-description.ts';
+import '@/ai/flows/classify-civic-issue.ts';
