@@ -2,6 +2,19 @@ export type IssueStatus = 'Reported' | 'In Progress' | 'Resolved';
 export type IssueType = 'Pothole' | 'Garbage' | 'Streetlight' | 'Traffic' | 'Water' | 'Other';
 export type IssueSeverity = 'Low' | 'Medium' | 'High' | 'Critical';
 
+export interface Issue {
+  id: string;
+  title: string;
+  type: IssueType;
+  status: IssueStatus;
+  location: string;
+  reportedAt: string;
+  severity: IssueSeverity;
+  reporter: string;
+  imageUrl: string;
+  imageHint: string;
+}
+
 export interface IssueReport {
   id: string;
   title: string;
@@ -55,6 +68,6 @@ export interface DashboardStats {
 }
 
 export interface IssuesByCategory {
-  name: IssueType;
+  name: string;
   count: number;
 }
