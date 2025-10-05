@@ -115,15 +115,14 @@ export function IssueCard({ issue, userRole = 'citizen', onStatusChange }: Issue
 
   return (
     <>
-      <Card className="overflow-hidden transition-all hover:shadow-lg">
+      <Card className="overflow-hidden transition-all hover:shadow-lg w-full">
         <div className="md:flex">
-          <div className="md:w-1/3 relative">
+          <div className="md:w-1/3 relative h-48 md:h-auto">
             <Image
               src={issue.imageUrl}
               alt={issue.description}
-              width={600}
-              height={400}
-              className="object-cover w-full h-48 md:h-full"
+              fill
+              className="object-cover"
               data-ai-hint={issue.imageHint}
             />
           </div>
@@ -143,7 +142,7 @@ export function IssueCard({ issue, userRole = 'citizen', onStatusChange }: Issue
                 )}
                 <div className="flex items-center gap-1">
                   <MapPin className="h-4 w-4" />
-                  <span>{issue.location}</span>
+                  <span className="truncate">{issue.location}</span>
                 </div>
                 <div className="flex items-center gap-1" title={reportedAtTitle}>
                   <Clock className="h-4 w-4" />
@@ -158,7 +157,7 @@ export function IssueCard({ issue, userRole = 'citizen', onStatusChange }: Issue
                 <p className="text-xs text-muted-foreground text-right">{issue.status}</p>
               </div>
             </CardContent>
-            <CardFooter className="flex flex-wrap items-center justify-between gap-2">
+            <CardFooter className="flex flex-col sm:flex-row items-center justify-between gap-4">
               <div className="flex items-center gap-2">
                 <Badge variant="outline" className={cn(severityStyles[issue.severity])}>
                   Severity: {issue.severity}
@@ -194,7 +193,7 @@ export function IssueCard({ issue, userRole = 'citizen', onStatusChange }: Issue
                     </Button>
                     <Button variant="outline" size="sm" className="gap-1" onClick={handleComment}>
                       <MessageSquare className="h-4 w-4" />
-                      <span>Comment</span>
+                      <span className="hidden sm:inline">Comment</span>
                       <span className="font-bold">{commentsCount}</span>
                     </Button>
                   </div>

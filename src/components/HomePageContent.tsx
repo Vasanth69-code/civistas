@@ -55,14 +55,14 @@ export function HomePageContent() {
             />
           )}
           <div className="absolute inset-0 bg-black/60" />
-          <div className="relative z-10 flex h-full flex-col items-center justify-center text-center text-white">
-            <h1 className="font-headline text-4xl font-bold tracking-tight md:text-6xl lg:text-7xl">
+          <div className="relative z-10 flex h-full flex-col items-center justify-center text-center text-white p-4">
+            <h1 className="font-headline text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl lg:text-7xl">
               {t('home_hero_title')}
             </h1>
             <p className="mt-4 max-w-2xl text-lg text-primary-foreground/80 md:text-xl">
               {t('home_hero_subtitle')}
             </p>
-            <div className="mt-8 flex gap-4">
+            <div className="mt-8 flex flex-wrap gap-4 justify-center">
               <Button size="lg" asChild className="bg-primary hover:bg-primary/90 text-primary-foreground">
                 <Link href="/login">{t('home_start_reporting')}</Link>
               </Button>
@@ -138,8 +138,8 @@ export function HomePageContent() {
         </section>
       </main>
       <footer className="border-t">
-        <div className="container flex h-16 items-center justify-between">
-          <p className="text-sm text-muted-foreground">&copy; 2024 {t('appName')}. All rights reserved.</p>
+        <div className="container flex flex-col sm:flex-row h-auto sm:h-16 items-center justify-between py-4 sm:py-0 gap-4">
+          <p className="text-sm text-muted-foreground text-center sm:text-left">&copy; 2024 {t('appName')}. All rights reserved.</p>
           <AppLogo />
         </div>
       </footer>

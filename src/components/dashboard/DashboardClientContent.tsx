@@ -21,11 +21,11 @@ export function DashboardClientContent({ stats, issuesByCategory, issueReports }
   return (
     <div className="space-y-6">
       <DashboardStats stats={stats} />
-      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-7">
+      <div className="grid gap-6 lg:grid-cols-7">
         <div className="lg:col-span-4">
           <IssueCharts data={issuesByCategory} />
         </div>
-        <div className="lg:col-span-3 h-[400px]">
+        <div className="lg:col-span-3 h-[400px] min-h-[300px]">
           <DynamicIssueMap reports={issueReports} />
         </div>
       </div>

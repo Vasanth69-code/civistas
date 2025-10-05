@@ -149,7 +149,7 @@ export default function ReportIssueForm() {
                   <div>
                     <label
                       htmlFor="photo-upload"
-                      className="relative flex flex-col items-center justify-center w-full h-64 border-2 border-dashed rounded-lg cursor-pointer bg-secondary hover:bg-muted"
+                      className="relative flex flex-col items-center justify-center w-full aspect-video h-auto border-2 border-dashed rounded-lg cursor-pointer bg-secondary hover:bg-muted"
                     >
                       {imagePreview ? (
                         <Image src={imagePreview} alt="Issue preview" layout="fill" objectFit="cover" className="rounded-lg" />
@@ -163,7 +163,7 @@ export default function ReportIssueForm() {
                     </label>
                     <Input id="photo-upload" type="file" className="hidden" accept="image/*,video/*" onChange={handleFileChange} />
                   </div>
-                  <div className="flex items-center gap-2">
+                  <div className="flex flex-col sm:flex-row items-center gap-2">
                     <LiveCapture onCapture={handleLiveCapture} />
                      <Button type="button" onClick={handleAnalyze} disabled={!imagePreview || isAnalyzing} className="w-full">
                       {isAnalyzing ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Bot className="mr-2 h-4 w-4" />}
@@ -199,7 +199,7 @@ export default function ReportIssueForm() {
                       </FormItem>
                     )}
                   />
-                  <div className="grid grid-cols-2 gap-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <FormField
                       control={form.control}
                       name="severity"
@@ -226,8 +226,13 @@ export default function ReportIssueForm() {
 
                     <FormItem>
                       <FormLabel>AI Tags</FormLabel>
-                      <div className="flex flex-wrap gap-2 min-h-[40px] items-center">
-                        {aiResult?.tags && aiResult.tags.length > 0 ? (
+                      <div className="flex flex-wrap gap-2 min-h-[40px] items-center p-2 rounded-md border border-input bg-background">
+                        {isAnalyzing ? (
+                           <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                             <Loader2 className="h-4 w-4 animate-spin" />
+                             <span>Generating tags...</span>
+                           </div>
+                        ) : aiResult?.tags && aiResult.tags.length > 0 ? (
                           aiResult.tags.map(tag => <Badge key={tag} variant="secondary">{tag}</Badge>)
                         ) : (
                           <p className="text-sm text-muted-foreground">Run AI analysis to generate tags.</p>
