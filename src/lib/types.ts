@@ -31,6 +31,9 @@ export interface IssueReport {
   description: string;
   upvotes: number;
   comments: Comment[];
+  category: IssueType;
+  department: string;
+  commentsCount: number;
 }
 
 export interface Comment {
