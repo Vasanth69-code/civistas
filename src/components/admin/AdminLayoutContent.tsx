@@ -10,13 +10,11 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useState } from 'react';
 import { Input } from '@/components/ui/input';
-import { LanguageSwitcher } from '../language-switcher';
 
 const mockDepartments: { id: string; name: string }[] = [];
 
 function AdminUserMenu({ inHeader }: { inHeader?: boolean }) {
   const pathname = usePathname();
-  const locale = pathname.split('/')[1] || 'en';
 
   if (!inHeader) {
      return (
@@ -53,7 +51,7 @@ function AdminUserMenu({ inHeader }: { inHeader?: boolean }) {
           </DropdownMenuGroup>
           <DropdownMenuSeparator />
           <DropdownMenuItem asChild>
-            <Link href={`/${locale}/`}>
+            <Link href={`/`}>
                <LogOut className="mr-2" />
                <span>Logout</span>
             </Link>
@@ -91,7 +89,7 @@ function AdminUserMenu({ inHeader }: { inHeader?: boolean }) {
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
         <DropdownMenuItem asChild>
-          <Link href={`/${locale}/`}>
+          <Link href={`/`}>
              <LogOut className="mr-2" />
              <span>Logout</span>
           </Link>
@@ -103,11 +101,10 @@ function AdminUserMenu({ inHeader }: { inHeader?: boolean }) {
 
 export function AdminLayoutContent({ children }: { children: React.ReactNode }) {
     const pathname = usePathname();
-    const locale = pathname.split('/')[1] || 'en';
-    const [isDeptSubmenuOpen, setIsDeptSubmenuOpen] = useState(pathname.startsWith(`/${locale}/admin/departments`));
+    const [isDeptSubmenuOpen, setIsDeptSubmenuOpen] = useState(pathname.startsWith(`/admin/departments`));
 
     const navItems = [
-        { href: `/${locale}/admin/dashboard`, icon: LayoutDashboard, label: "Dashboard" },
+        { href: `/admin/dashboard`, icon: LayoutDashboard, label: "Dashboard" },
         { href: "#", icon: Package, label: "Reports" },
         { href: "#", icon: Users, label: "Users" },
         { href: "#", icon: BarChart, label: "Analytics" },
@@ -117,7 +114,7 @@ export function AdminLayoutContent({ children }: { children: React.ReactNode }) 
     <SidebarProvider>
       <Sidebar>
         <SidebarHeader>
-          <Link href={`/${locale}/admin/dashboard`} className="flex items-center gap-2 p-2">
+          <Link href={`/admin/dashboard`} className="flex items-center gap-2 p-2">
             <AppLogo />
             <h2 className="text-xl font-semibold font-headline group-data-[collapsible=icon]:hidden">
               CivitasAI
@@ -139,7 +136,7 @@ export function AdminLayoutContent({ children }: { children: React.ReactNode }) 
             <SidebarMenuItem>
                  <SidebarMenuButton 
                     onClick={() => setIsDeptSubmenuOpen(!isDeptSubmenuOpen)} 
-                    isActive={pathname.startsWith(`/${locale}/admin/departments`)}
+                    isActive={pathname.startsWith(`/admin/departments`)}
                     className="justify-between"
                 >
                     <div className="flex items-center gap-2">
@@ -151,14 +148,14 @@ export function AdminLayoutContent({ children }: { children: React.ReactNode }) 
                 {isDeptSubmenuOpen && (
                     <SidebarMenuSub>
                         <SidebarMenuSubItem>
-                             <SidebarMenuSubButton asChild isActive={pathname === `/${locale}/admin/departments`}>
-                                <Link href={`/${locale}/admin/departments`}>All Departments</Link>
+                             <SidebarMenuSubButton asChild isActive={pathname === `/admin/departments`}>
+                                <Link href={`/admin/departments`}>All Departments</Link>
                             </SidebarMenuSubButton>
                         </SidebarMenuSubItem>
                         {mockDepartments.map((dept) => (
                         <SidebarMenuSubItem key={dept.id}>
-                            <SidebarMenuSubButton asChild isActive={pathname === `/${locale}/admin/departments/${dept.id}`}>
-                                <Link href={`/${locale}/admin/departments/${dept.id}`}>{dept.name}</Link>
+                            <SidebarMenuSubButton asChild isActive={pathname === `/admin/departments/${dept.id}`}>
+                                <Link href={`/admin/departments/${dept.id}`}>{dept.name}</Link>
                             </SidebarMenuSubButton>
                         </SidebarMenuSubItem>
                         ))}
@@ -170,7 +167,7 @@ export function AdminLayoutContent({ children }: { children: React.ReactNode }) 
         <SidebarFooter>
              <SidebarMenu>
                  <SidebarMenuItem>
-                    <SidebarMenuButton asChild tooltip="Settings" isActive={pathname.startsWith(`/${locale}/admin/settings`)}>
+                    <SidebarMenuButton asChild tooltip="Settings" isActive={pathname.startsWith(`/admin/settings`)}>
                         <Link href="#">
                         <Settings />
                         <span>Settings</span>
@@ -195,7 +192,6 @@ export function AdminLayoutContent({ children }: { children: React.ReactNode }) 
               className="w-full rounded-lg bg-background pl-8 md:w-[200px] lg:w-[320px]"
             />
           </div>
-          <LanguageSwitcher />
           <Button variant="ghost" size="icon" className="rounded-full">
             <Bell className="h-5 w-5" />
             <span className="sr-only">Toggle notifications</span>

@@ -7,7 +7,6 @@ import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { BadgeCard } from "@/components/dashboard/BadgeCard";
 import { mockUserProfile, mockBadges } from "@/lib/data";
-import { useTranslation } from "next-i18next";
 
 function getDashboardData() {
     const total = issueReports.length;
@@ -30,7 +29,6 @@ function getDashboardData() {
 }
 
 export function AnalyticsPageContent() {
-    const { t } = useTranslation('common');
     const { stats, issuesByCategory, issueReports } = getDashboardData();
     const user = mockUserProfile;
     const nextLevelPoints = (user.level + 1) * 100;
@@ -39,35 +37,35 @@ export function AnalyticsPageContent() {
 
     return (
         <div className="space-y-6">
-            <h1 className="font-headline text-3xl font-bold tracking-tight">{t('your_impact')}</h1>
+            <h1 className="font-headline text-3xl font-bold tracking-tight">Your Impact</h1>
             <DashboardClientContent stats={stats} issuesByCategory={issuesByCategory} issueReports={issueReports} />
             
-            <h2 className="font-headline text-2xl font-bold tracking-tight pt-8">{t('your_profile')}</h2>
+            <h2 className="font-headline text-2xl font-bold tracking-tight pt-8">Your Profile</h2>
             <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
                  <Card>
                     <CardHeader>
-                        <CardTitle>{t('your_progress')}</CardTitle>
+                        <CardTitle>Your Progress</CardTitle>
                     </CardHeader>
                     <CardContent className="space-y-4">
                         <div className="flex justify-between items-end">
                             <div>
-                                <p className="text-sm text-muted-foreground">{t('level')}</p>
+                                <p className="text-sm text-muted-foreground">Level</p>
                                 <p className="text-3xl font-bold">{user.level}</p>
                             </div>
                             <div className="text-right">
                                 <p className="text-sm font-bold">{user.points} / {nextLevelPoints} points</p>
-                                <p className="text-xs text-muted-foreground">{t('points_to_next_level')}</p>
+                                <p className="text-xs text-muted-foreground">to next level</p>
                             </div>
                         </div>
                         <Progress value={levelProgress} />
                         <div className="text-center">
-                            <p className="font-semibold">{t('issues_reported', { count: user.reportsCount })}</p>
+                            <p className="font-semibold">{user.reportsCount} issues reported</p>
                         </div>
                     </CardContent>
                 </Card>
                 <Card className="lg:col-span-2">
                     <CardHeader>
-                        <CardTitle>{t('your_badges')}</CardTitle>
+                        <CardTitle>Your Badges</CardTitle>
                     </CardHeader>
                     <CardContent>
                         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">

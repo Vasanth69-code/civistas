@@ -8,7 +8,6 @@ import { BarChart, FileText, CheckCircle, Clock } from "lucide-react";
 import { ChartContainer, ChartTooltip, ChartTooltipContent, ChartConfig } from "@/components/ui/chart";
 import { Bar, BarChart as RechartsBarChart, CartesianGrid, XAxis, YAxis, ResponsiveContainer } from "recharts";
 import type { Issue } from '@/lib/types';
-import { useTranslation } from "next-i18next";
 
 
 const issueTypeCounts = mockIssues.reduce((acc, issue) => {
@@ -35,7 +34,6 @@ const statusVariant: { [key: string]: "default" | "secondary" | "destructive" | 
 };
 
 export function AdminDashboardContent() {
-  const { t } = useTranslation('common');
   const totalReports = mockIssues.length;
   const resolvedReports = mockIssues.filter(i => i.status === 'Resolved').length;
   const pendingReports = totalReports - resolvedReports;
@@ -88,8 +86,8 @@ export function AdminDashboardContent() {
       <div className="grid gap-4 md:gap-8 lg:grid-cols-2 xl:grid-cols-3">
         <Card className="xl:col-span-2">
           <CardHeader>
-            <CardTitle>{t('recent_reports')}</CardTitle>
-            <CardDescription>{t('reports_overview')}</CardDescription>
+            <CardTitle>Recent Reports</CardTitle>
+            <CardDescription>An overview of the latest issues reported.</CardDescription>
           </CardHeader>
           <CardContent>
             <Table>
@@ -149,4 +147,3 @@ export function AdminDashboardContent() {
     </div>
   );
 }
-

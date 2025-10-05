@@ -7,24 +7,19 @@ import Link from 'next/link';
 import { AppLogo } from '@/components/app-logo';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { CheckCircle2 } from 'lucide-react';
-import { useTranslation } from 'next-i18next';
-import { LanguageSwitcher } from './language-switcher';
 
 const heroImage = PlaceHolderImages.find((image) => image.id === 'hero');
 
-const featuresKeys = [
-  'smart_capture',
-  'ai_detection',
-  'auto_location',
-  'interactive_map',
-  'real_time_analytics',
-  'gamified_reputation',
+const features = [
+    "Smart Capture & AI-Detection",
+    "Automatic Location Tagging",
+    "Interactive Issue Map",
+    "Real-time Analytics Dashboard",
+    "Gamified Citizen Reputation",
+    "Department-wise Issue Routing"
 ];
 
 export function HomePageContent() {
-  const { t } = useTranslation('common');
-
-  const features = featuresKeys.map(key => t(key));
 
   return (
     <div className="flex min-h-screen flex-col bg-background">
@@ -34,12 +29,11 @@ export function HomePageContent() {
             <AppLogo />
           </Link>
           <div className="flex flex-1 items-center justify-end space-x-2">
-            <LanguageSwitcher />
             <Button variant="ghost" asChild>
-              <Link href="/login">{t('citizen_login')}</Link>
+              <Link href="/login">Citizen Login</Link>
             </Button>
             <Button asChild>
-              <Link href="/admin/login">{t('admin_login')}</Link>
+              <Link href="/admin/login">Admin Login</Link>
             </Button>
           </div>
         </div>
@@ -62,14 +56,14 @@ export function HomePageContent() {
               CivitasAI
             </h1>
             <p className="mt-4 max-w-2xl text-lg text-primary-foreground/80 md:text-xl">
-              {t('civisai_tagline')}
+              A revolutionary platform for citizens to report civic issues and for governments to resolve them efficiently.
             </p>
             <div className="mt-8 flex gap-4">
               <Button size="lg" asChild className="bg-primary hover:bg-primary/90 text-primary-foreground">
-                <Link href="/login">{t('start_reporting')}</Link>
+                <Link href="/login">Start Reporting</Link>
               </Button>
               <Button size="lg" variant="secondary" asChild>
-                <Link href="/admin/login">{t('admin_dashboard')}</Link>
+                <Link href="/admin/login">Admin Dashboard</Link>
               </Button>
             </div>
           </div>
@@ -78,12 +72,12 @@ export function HomePageContent() {
         <section id="features" className="container py-12 md:py-24 lg:py-32">
           <div className="mx-auto grid max-w-5xl items-center gap-8 lg:grid-cols-2 lg:gap-16">
             <div className="flex flex-col items-start space-y-4">
-               <div className="inline-block rounded-lg bg-secondary px-3 py-1 text-sm">{t('key_features')}</div>
+               <div className="inline-block rounded-lg bg-secondary px-3 py-1 text-sm">Key Features</div>
               <h2 className="font-headline text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl">
-                {t('smarter_way')}
+                A Smarter Way to Manage Your City
               </h2>
               <p className="max-w-[600px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-                {t('smarter_way_desc')}
+                CivitasAI leverages cutting-edge technology to streamline civic issue reporting and resolution, making your city a better place to live.
               </p>
             </div>
             <div className="grid gap-6">
@@ -93,7 +87,7 @@ export function HomePageContent() {
                   <div>
                     <h3 className="text-lg font-bold">{feature}</h3>
                     <p className="text-sm text-muted-foreground">
-                      {t('feature_desc', { feature: feature.toLowerCase() })}
+                      Our AI automatically categorizes and prioritizes issues, saving time and resources.
                     </p>
                   </div>
                 </div>
@@ -105,34 +99,34 @@ export function HomePageContent() {
         <section className="bg-secondary py-12 md:py-24 lg:py-32">
           <div className="container text-center">
              <h2 className="font-headline text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl">
-              {t('how_it_works')}
+              How It Works
             </h2>
             <p className="mx-auto mt-4 max-w-3xl text-muted-foreground md:text-xl/relaxed">
-              {t('how_it_works_desc')}
+              A simple three-step process for citizens and government bodies.
             </p>
             <div className="mx-auto mt-12 grid max-w-5xl gap-8 sm:grid-cols-1 md:grid-cols-3">
               <Card>
                 <CardHeader>
-                  <CardTitle>{t('report_step_title')}</CardTitle>
+                  <CardTitle>1. Report</CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <p>{t('report_step_desc')}</p>
+                  <p>Citizens snap a picture of an issue. Our AI analyzes, categorizes, and logs it.</p>
                 </CardContent>
               </Card>
                <Card>
                 <CardHeader>
-                  <CardTitle>{t('resolve_step_title')}</CardTitle>
+                  <CardTitle>2. Resolve</CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <p>{t('resolve_step_desc')}</p>
+                  <p>The relevant department is notified and can track the issue until it's resolved.</p>
                 </CardContent>
               </Card>
                <Card>
                 <CardHeader>
-                  <CardTitle>{t('review_step_title')}</CardTitle>
+                  <CardTitle>3. Review</CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <p>{t('review_step_desc')}</p>
+                  <p>Citizens can see the status of their reports and get notified upon resolution.</p>
                 </CardContent>
               </Card>
             </div>
@@ -141,7 +135,7 @@ export function HomePageContent() {
       </main>
       <footer className="border-t">
         <div className="container flex h-16 items-center justify-between">
-          <p className="text-sm text-muted-foreground">{t('all_rights_reserved')}</p>
+          <p className="text-sm text-muted-foreground">&copy; 2024 CivitasAI. All rights reserved.</p>
           <AppLogo />
         </div>
       </footer>
