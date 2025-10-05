@@ -24,7 +24,7 @@ import {
   SidebarInset,
   SidebarFooter,
 } from '@/components/ui/sidebar';
-import { LayoutDashboard, FilePenLine, Settings, LogOut, Search, Bell } from 'lucide-react';
+import { LayoutDashboard, FilePenLine, Settings, LogOut, Search, Bell, List, BarChart } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Input } from '@/components/ui/input';
@@ -116,10 +116,14 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
   const navItems = [
     { href: `/dashboard`, icon: LayoutDashboard, label: 'Dashboard' },
     { href: `/dashboard/report`, icon: FilePenLine, label: 'Report Issue' },
+    { href: `/dashboard/issues`, icon: List, label: 'All Issues' },
+    { href: `/dashboard/analytics`, icon: BarChart, label: 'Analytics' },
   ];
 
   const getPageTitle = () => {
     if (pathname.startsWith('/dashboard/report')) return 'Report a New Issue';
+    if (pathname.startsWith('/dashboard/issues')) return 'All Issues';
+    if (pathname.startsWith('/dashboard/analytics')) return 'Analytics';
     if (pathname === '/dashboard') return 'Dashboard';
     return 'Citizen Portal';
   };
