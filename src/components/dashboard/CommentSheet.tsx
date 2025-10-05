@@ -9,6 +9,7 @@ import { Textarea } from '@/components/ui/textarea';
 import type { IssueReport, Comment } from '@/lib/types';
 import { formatDistanceToNow } from 'date-fns';
 import { Send } from 'lucide-react';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 interface CommentSheetProps {
   issue: IssueReport;
@@ -20,14 +21,17 @@ interface CommentSheetProps {
 export function CommentSheet({ issue, open, onOpenChange, onCommentCountChange }: CommentSheetProps) {
   const [comments, setComments] = useState<Comment[]>(issue.comments);
   const [newComment, setNewComment] = useState('');
+  const userAvatar1 = PlaceHolderImages.find(img => img.id === 'user-avatar-1');
+  const userAvatar2 = PlaceHolderImages.find(img => img.id === 'user-avatar-2');
+  const userAvatar3 = PlaceHolderImages.find(img => img.id === 'user-avatar-3');
 
   const handleAddComment = () => {
     if (newComment.trim()) {
       const addedComment: Comment = {
         id: `c${issue.id}-${Date.now()}`,
         author: 'Citizen User', // In a real app, this would be the logged-in user
-        avatarUrl: 'https://picsum.photos/seed/avatar1/100/100',
-        avatarHint: 'person portrait',
+        avatarUrl: userAvatar1?.imageUrl ?? 'https://picsum.photos/seed/avatar1/100/100',
+        avatarHint: userAvatar1?.imageHint ?? 'person portrait',
         text: newComment,
         createdAt: new Date().toISOString(),
       };
@@ -77,7 +81,7 @@ export function CommentSheet({ issue, open, onOpenChange, onCommentCountChange }
         <SheetFooter className="mt-auto pt-4 border-t -mx-6 px-6 bg-background">
           <div className="flex w-full items-start space-x-2">
             <Avatar>
-              <AvatarImage src="https://picsum.photos/seed/avatar1/100/100" alt="Citizen User" data-ai-hint="person portrait" />
+              <AvatarImage src={userAvatar1?.imageUrl} alt="Citizen User" data-ai-hint={userAvatar1?.imageHint} />
               <AvatarFallback>CU</AvatarFallback>
             </Avatar>
             <div className="flex-1">

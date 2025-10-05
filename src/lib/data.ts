@@ -1,4 +1,15 @@
 import type { Issue, IssueReport, UserProfile, Badge as BadgeType } from './types';
+import { PlaceHolderImages } from './placeholder-images';
+
+const getImageUrl = (id: string) => {
+  const image = PlaceHolderImages.find(img => img.id === id);
+  return image ? image.imageUrl : 'https://placehold.co/600x400/EEE/31343C';
+}
+
+const getImageHint = (id: string) => {
+    const image = PlaceHolderImages.find(img => img.id === id);
+    return image ? image.imageHint : '';
+}
 
 export const mockIssues: Issue[] = [
   {
@@ -10,8 +21,8 @@ export const mockIssues: Issue[] = [
     reportedAt: '2024-07-15T09:30:00Z',
     severity: 'High',
     reporter: 'Jane Doe',
-    imageUrl: 'https://picsum.photos/seed/101/600/400',
-    imageHint: 'pothole road'
+    imageUrl: getImageUrl('pothole'),
+    imageHint: getImageHint('pothole')
   },
   {
     id: 'ISS-002',
@@ -22,8 +33,8 @@ export const mockIssues: Issue[] = [
     reportedAt: '2024-07-20T14:00:00Z',
     severity: 'Medium',
     reporter: 'John Smith',
-    imageUrl: 'https://picsum.photos/seed/102/600/400',
-    imageHint: 'garbage street'
+    imageUrl: getImageUrl('garbage'),
+    imageHint: getImageHint('garbage')
   },
   {
     id: 'ISS-003',
@@ -34,8 +45,8 @@ export const mockIssues: Issue[] = [
     reportedAt: '2024-07-22T21:00:00Z',
     severity: 'Medium',
     reporter: 'Alice Johnson',
-    imageUrl: 'https://picsum.photos/seed/103/600/400',
-    imageHint: 'broken streetlight'
+    imageUrl: getImageUrl('streetlight'),
+    imageHint: getImageHint('streetlight')
   },
   {
     id: 'ISS-004',
@@ -46,8 +57,8 @@ export const mockIssues: Issue[] = [
     reportedAt: '2024-07-23T08:15:00Z',
     severity: 'Critical',
     reporter: 'Bob Brown',
-    imageUrl: 'https://picsum.photos/seed/104/600/400',
-    imageHint: 'traffic light'
+    imageUrl: getImageUrl('traffic'),
+    imageHint: getImageHint('traffic')
   },
   {
     id: 'ISS-005',
@@ -58,8 +69,8 @@ export const mockIssues: Issue[] = [
     reportedAt: '2024-07-21T11:45:00Z',
     severity: 'High',
     reporter: 'Charlie Davis',
-    imageUrl: 'https://picsum.photos/seed/105/600/400',
-    imageHint: 'water leak'
+    imageUrl: getImageUrl('water'),
+    imageHint: getImageHint('water')
   },
 ];
 
@@ -77,8 +88,8 @@ export let issueReports: IssueReport[] = [
       reportedAt: '2024-07-15T09:30:00Z',
       severity: 'High',
       reporter: 'Jane Doe',
-      imageUrl: 'https://picsum.photos/seed/pothole1/600/400',
-      imageHint: 'pothole road',
+      imageUrl: getImageUrl('pothole'),
+      imageHint: getImageHint('pothole'),
       description: 'A very large and deep pothole is causing issues for traffic. It has been there for over a week.',
       upvotes: 23,
       comments: [
@@ -99,8 +110,8 @@ export let issueReports: IssueReport[] = [
       reportedAt: '2024-07-20T14:00:00Z',
       severity: 'Medium',
       reporter: 'John Smith',
-      imageUrl: 'https://picsum.photos/seed/garbage1/600/400',
-      imageHint: 'garbage street',
+      imageUrl: getImageUrl('garbage'),
+      imageHint: getImageHint('garbage'),
       description: 'The public garbage can at the park entrance has been overflowing for days. It is attracting pests.',
       upvotes: 15,
       comments: [],
@@ -118,8 +129,8 @@ export let issueReports: IssueReport[] = [
       reportedAt: '2024-07-22T21:00:00Z',
       severity: 'Medium',
       reporter: 'Alice Johnson',
-      imageUrl: 'https://picsum.photos/seed/light1/600/400',
-      imageHint: 'broken streetlight',
+      imageUrl: getImageUrl('streetlight'),
+      imageHint: getImageHint('streetlight'),
       description: 'The streetlight at the end of Pine Lane is completely out, making the area very dark and unsafe at night.',
       upvotes: 8,
       comments: [
@@ -139,8 +150,8 @@ export let issueReports: IssueReport[] = [
         reportedAt: '2024-07-23T08:15:00Z',
         severity: 'Critical',
         reporter: 'Bob Brown',
-        imageUrl: 'https://picsum.photos/seed/traffic1/600/400',
-        imageHint: 'traffic light',
+        imageUrl: getImageUrl('traffic'),
+        imageHint: getImageHint('traffic'),
         description: 'The traffic light is stuck on red for northbound traffic, causing major delays.',
         upvotes: 42,
         comments: [],
@@ -158,8 +169,8 @@ export let issueReports: IssueReport[] = [
         reportedAt: '2024-07-21T11:45:00Z',
         severity: 'High',
         reporter: 'Charlie Davis',
-        imageUrl: 'https://picsum.photos/seed/water1/600/400',
-        imageHint: 'water leak',
+        imageUrl: getImageUrl('water'),
+        imageHint: getImageHint('water'),
         description: 'A fire hydrant is continuously leaking a large amount of water onto the street.',
         upvotes: 11,
         comments: [],
@@ -177,8 +188,8 @@ export let issueReports: IssueReport[] = [
     id: 'user-001',
     name: 'Jane Doe',
     email: 'jane.doe@example.com',
-    avatarUrl: 'https://picsum.photos/seed/avatar1/100/100',
-    avatarHint: 'person portrait',
+    avatarUrl: getImageUrl('user-avatar-1'),
+    avatarHint: getImageHint('user-avatar-1'),
     points: 275,
     level: 2,
     reportsCount: 5,

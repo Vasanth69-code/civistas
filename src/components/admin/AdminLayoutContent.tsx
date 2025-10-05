@@ -25,7 +25,7 @@ function AdminUserMenu({ inHeader }: { inHeader?: boolean }) {
         <DropdownMenuTrigger asChild>
           <Button variant="ghost" className="w-full justify-start items-center gap-2 px-2">
             <Avatar className="h-9 w-9 border-2 border-primary/50">
-              <AvatarImage src="https://picsum.photos/seed/admin1/100/100" alt="Admin User" data-ai-hint="professional portrait" />
+              <AvatarImage src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxwcm9mZXNzaW9uYWwlMjBwb3J0cmFpdHxlbnwwfHx8fDE3NTk2MjQ4ODR8MA&ixlib=rb-4.1.0&q=80&w=1080" alt="Admin User" data-ai-hint="professional portrait" />
               <AvatarFallback>AU</AvatarFallback>
             </Avatar>
             <div className="text-left group-data-[collapsible=icon]:hidden">
@@ -69,7 +69,7 @@ function AdminUserMenu({ inHeader }: { inHeader?: boolean }) {
       <DropdownMenuTrigger asChild>
         <Button variant="ghost" className="relative h-9 w-9 rounded-full">
           <Avatar className="h-9 w-9 border-2 border-primary/50">
-            <AvatarImage src="https://picsum.photos/seed/admin1/100/100" alt="Admin User" data-ai-hint="professional portrait" />
+            <AvatarImage src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxwcm9mZXNzaW9uYWwlMjBwb3J0cmFpdHxlbnwwfHx8fDE3NTk2MjQ4ODR8MA&ixlib=rb-4.1.0&q=80&w=1080" alt="Admin User" data-ai-hint="professional portrait" />
             <AvatarFallback>AU</AvatarFallback>
           </Avatar>
         </Button>

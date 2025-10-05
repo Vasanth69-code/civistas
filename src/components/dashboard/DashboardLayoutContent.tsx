@@ -42,7 +42,7 @@ function UserMenu({ inHeader }: { inHeader?: boolean }) {
         <DropdownMenuTrigger asChild>
           <Button variant="ghost" className="w-full justify-start items-center gap-2 px-2">
             <Avatar className="h-9 w-9 border-2 border-primary/50">
-              {userAvatar && <AvatarImage src={userAvatar.imageUrl} alt="User Avatar" />}
+              {userAvatar && <AvatarImage src={userAvatar.imageUrl} alt="User Avatar" data-ai-hint={userAvatar.imageHint} />}
               <AvatarFallback>JD</AvatarFallback>
             </Avatar>
             <div className="text-left group-data-[collapsible=icon]:hidden">
@@ -82,7 +82,7 @@ function UserMenu({ inHeader }: { inHeader?: boolean }) {
       <DropdownMenuTrigger asChild>
         <Button variant="ghost" className="relative h-9 w-9 rounded-full">
           <Avatar className="h-9 w-9 border-2 border-primary/50">
-            {userAvatar && <AvatarImage src={userAvatar.imageUrl} alt="User Avatar" />}
+            {userAvatar && <AvatarImage src={userAvatar.imageUrl} alt="User Avatar" data-ai-hint={userAvatar.imageHint} />}
             <AvatarFallback>JD</AvatarFallback>
           </Avatar>
         </Button>
