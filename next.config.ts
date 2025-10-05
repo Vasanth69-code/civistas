@@ -31,7 +31,9 @@ pathname: '/**',
     ],
   },
   experimental: {
-    serverActions: true,
+    serverActions: {
+      enabled: true,
+    },
   },
 };
 
