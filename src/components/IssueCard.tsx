@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useEffect } from 'react';
@@ -14,6 +15,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '.
 import { CommentSheet } from './dashboard/CommentSheet';
 import { Progress } from './ui/progress';
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from './ui/alert-dialog';
+import { Dialog, DialogContent, DialogTrigger } from './ui/dialog';
 
 
 type IssueCardProps = {
@@ -118,13 +120,29 @@ export function IssueCard({ issue, userRole = 'citizen', onStatusChange }: Issue
       <Card className="overflow-hidden transition-all hover:shadow-lg w-full">
         <div className="md:flex">
           <div className="md:w-1/3 relative h-48 md:h-auto">
-            <Image
-              src={issue.imageUrl}
-              alt={issue.description}
-              fill
-              className="object-cover"
-              data-ai-hint={issue.imageHint}
-            />
+            <Dialog>
+              <DialogTrigger asChild>
+                <div className="w-full h-full cursor-pointer">
+                  <Image
+                    src={issue.imageUrl}
+                    alt={issue.description}
+                    fill
+                    className="object-cover"
+                    data-ai-hint={issue.imageHint}
+                  />
+                </div>
+              </DialogTrigger>
+              <DialogContent className="max-w-3xl p-0">
+                <Image
+                  src={issue.imageUrl}
+                  alt={issue.description}
+                  width={1200}
+                  height={800}
+                  className="object-contain rounded-lg"
+                  data-ai-hint={issue.imageHint}
+                />
+              </DialogContent>
+            </Dialog>
           </div>
           <div className="md:w-2/3 flex flex-col">
             <CardHeader>

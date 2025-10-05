@@ -1,26 +1,25 @@
 
 'use client';
 
+import { useState } from 'react';
 import { useParams } from 'next/navigation';
-import { issueReports, mockDepartments } from '@/lib/data';
+import { issueReports as allIssueReports, mockDepartments } from '@/lib/data';
 import type { IssueReport } from '@/lib/types';
-import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { BarChart, FileText, CheckCircle, Clock } from "lucide-react";
 import { ChartContainer, ChartTooltip, ChartTooltipContent, ChartConfig } from "@/components/ui/chart";
 import { Bar, BarChart as RechartsBarChart, CartesianGrid, XAxis, YAxis, ResponsiveContainer } from "recharts";
+import { IssueCard } from '@/components/IssueCard';
 
-const statusVariant: { [key: string]: "default" | "secondary" | "destructive" | "outline" } = {
-  Resolved: "default",
-  "In Progress": "secondary",
-  Reported: "outline",
-};
 
 export default function DepartmentPage() {
   const params = useParams();
   const departmentId = params.departmentId as string;
   const department = mockDepartments.find(d => d.id === departmentId);
+  
+  const [departmentIssues, setDepartmentIssues] = useState<IssueReport[]>(
+    allIssueReports.filter(issue => issue.department === department?.name)
+  );
   
   if (!department) {
     return (
@@ -31,7 +30,13 @@ export default function DepartmentPage() {
     );
   }
 
-  const departmentIssues = issueReports.filter(issue => issue.department === department.name);
+  const handleStatusChange = (issueId: string, newStatus: IssueReport['status']) => {
+    setDepartmentIssues(currentIssues =>
+      currentIssues.map(issue =>
+        issue.id === issueId ? { ...issue, status: newStatus } : issue
+      )
+    );
+  };
 
   const totalReports = departmentIssues.length;
   const resolvedReports = departmentIssues.filter(i => i.status === 'Resolved').length;
@@ -107,36 +112,15 @@ export default function DepartmentPage() {
             <CardTitle>Recent Reports</CardTitle>
             <CardDescription>Latest issues assigned to {department.name}.</CardDescription>
           </CardHeader>
-          <CardContent>
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead>Reporter</TableHead>
-                  <TableHead>Type</TableHead>
-                  <TableHead>Status</TableHead>
-                  <TableHead>Severity</TableHead>
-                  <TableHead>Date</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {departmentIssues.slice(0, 5).map((issue: IssueReport) => (
-                  <TableRow key={issue.id}>
-                    <TableCell>
-                      <div className="font-medium">{issue.reporter}</div>
-                      <div className="hidden text-sm text-muted-foreground md:inline">{issue.location}</div>
-                    </TableCell>
-                    <TableCell>{issue.type}</TableCell>
-                    <TableCell>
-                      <Badge variant={statusVariant[issue.status]}>{issue.status}</Badge>
-                    </TableCell>
-                    <TableCell>
-                      <Badge variant={issue.severity === 'Critical' ? 'destructive' : 'outline'}>{issue.severity}</Badge>
-                    </TableCell>
-                    <TableCell>{new Date(issue.reportedAt).toLocaleDateString()}</TableCell>
-                  </TableRow>
-                ))}
-              </TableBody>
-            </Table>
+          <CardContent className="space-y-4">
+            {departmentIssues.slice(0, 10).map((issue: IssueReport) => (
+               <IssueCard
+                key={issue.id}
+                issue={issue}
+                userRole="admin"
+                onStatusChange={handleStatusChange}
+              />
+            ))}
           </CardContent>
         </Card>
         <Card>

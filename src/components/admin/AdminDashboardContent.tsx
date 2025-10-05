@@ -1,16 +1,17 @@
+
 'use client';
 
+import { useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { mockIssues } from "@/lib/data";
+import { issueReports } from "@/lib/data";
 import { BarChart, FileText, CheckCircle, Clock } from "lucide-react";
 import { ChartContainer, ChartTooltip, ChartTooltipContent, ChartConfig } from "@/components/ui/chart";
 import { Bar, BarChart as RechartsBarChart, CartesianGrid, XAxis, YAxis, ResponsiveContainer } from "recharts";
-import type { Issue } from '@/lib/types';
+import type { IssueReport } from '@/lib/types';
+import { IssueCard } from "@/components/IssueCard";
 
-
-const issueTypeCounts = mockIssues.reduce((acc, issue) => {
+const issueTypeCounts = issueReports.reduce((acc, issue) => {
   acc[issue.type] = (acc[issue.type] || 0) + 1;
   return acc;
 }, {} as { [key: string]: number });
@@ -27,15 +28,19 @@ const chartConfig = {
   },
 } satisfies ChartConfig;
 
-const statusVariant: { [key: string]: "default" | "secondary" | "destructive" | "outline" } = {
-  Resolved: "default",
-  "In Progress": "secondary",
-  Reported: "outline",
-};
-
 export function AdminDashboardContent() {
-  const totalReports = mockIssues.length;
-  const resolvedReports = mockIssues.filter(i => i.status === 'Resolved').length;
+  const [reports, setReports] = useState<IssueReport[]>(issueReports);
+
+  const handleStatusChange = (issueId: string, newStatus: IssueReport['status']) => {
+    setReports(currentReports =>
+      currentReports.map(report =>
+        report.id === issueId ? { ...report, status: newStatus } : report
+      )
+    );
+  };
+  
+  const totalReports = reports.length;
+  const resolvedReports = reports.filter(i => i.status === 'Resolved').length;
   const pendingReports = totalReports - resolvedReports;
 
   return (
@@ -89,36 +94,15 @@ export function AdminDashboardContent() {
             <CardTitle>Recent Reports</CardTitle>
             <CardDescription>An overview of the latest issues reported.</CardDescription>
           </CardHeader>
-          <CardContent>
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead>Reporter</TableHead>
-                  <TableHead>Type</TableHead>
-                  <TableHead>Status</TableHead>
-                  <TableHead>Severity</TableHead>
-                  <TableHead>Date</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {mockIssues.slice(0, 5).map((issue: Issue) => (
-                  <TableRow key={issue.id}>
-                    <TableCell>
-                      <div className="font-medium">{issue.reporter}</div>
-                      <div className="hidden text-sm text-muted-foreground md:inline">{issue.location}</div>
-                    </TableCell>
-                    <TableCell>{issue.type}</TableCell>
-                    <TableCell>
-                      <Badge variant={statusVariant[issue.status]}>{issue.status}</Badge>
-                    </TableCell>
-                    <TableCell>
-                      <Badge variant={issue.severity === 'Critical' ? 'destructive' : 'outline'}>{issue.severity}</Badge>
-                    </TableCell>
-                    <TableCell>{new Date(issue.reportedAt).toLocaleDateString()}</TableCell>
-                  </TableRow>
-                ))}
-              </TableBody>
-            </Table>
+          <CardContent className="space-y-4">
+            {reports.slice(0, 5).map((issue: IssueReport) => (
+              <IssueCard
+                key={issue.id}
+                issue={issue}
+                userRole="admin"
+                onStatusChange={handleStatusChange}
+              />
+            ))}
           </CardContent>
         </Card>
         <Card>
