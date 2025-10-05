@@ -1,150 +1,145 @@
-import Link from "next/link";
-import {
-  Bell,
-  Home,
-  LineChart,
-  Package,
-  Package2,
-  PanelLeft,
-  Settings,
-  Users2,
-} from "lucide-react";
+'use client';
 
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
-import { Input } from "@/components/ui/input";
-import {
-  Sheet,
-  SheetContent,
-  SheetTrigger,
-} from "@/components/ui/sheet";
-import { Button } from "@/components/ui/button";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { PlaceHolderImages } from "@/lib/placeholder-images";
-import { AppLogo } from "@/components/app-logo";
+import { AppLogo } from '@/components/app-logo';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { Button } from '@/components/ui/button';
+import { DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
+import { SidebarProvider, Sidebar, SidebarHeader, SidebarContent, SidebarMenu, SidebarMenuItem, SidebarMenuButton, SidebarTrigger, SidebarInset, SidebarMenuSub, SidebarMenuSubButton, SidebarMenuSubItem } from '@/components/ui/sidebar';
+import { LayoutDashboard, Users, BarChart, Settings, LogOut, Building, ChevronDown, Package } from 'lucide-react';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { useState } from 'react';
 
-export default function AdminLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
-  const adminAvatar = PlaceHolderImages.find((img) => img.id === 'user-avatar-2');
+const mockDepartments: { id: string; name: string }[] = [];
 
-  const navItems = [
-    { href: "/admin/dashboard", icon: Home, label: "Dashboard" },
-    { href: "#", icon: Package, label: "Reports" },
-    { href: "#", icon: Users2, label: "Users" },
-    { href: "#", icon: LineChart, label: "Analytics" },
-  ];
+function AdminUserMenu() {
+  const pathname = usePathname();
+  const locale = pathname.split('/')[1] || 'en';
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <Button variant="ghost" className="relative h-9 w-9 rounded-full">
+          <Avatar className="h-9 w-9 border-2 border-primary/50">
+            <AvatarImage src="https://picsum.photos/seed/admin1/100/100" alt="Admin User" data-ai-hint="professional portrait" />
+            <AvatarFallback>AU</AvatarFallback>
+          </Avatar>
+        </Button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent className="w-56" align="end" forceMount>
+        <DropdownMenuLabel className="font-normal">
+          <div className="flex flex-col space-y-1">
+            <p className="text-sm font-medium leading-none">Admin User</p>
+            <p className="text-xs leading-none text-muted-foreground">
+              admin@civis.ai
+            </p>
+          </div>
+        </DropdownMenuLabel>
+        <DropdownMenuSeparator />
+        <DropdownMenuGroup>
+          <DropdownMenuItem>
+            <Settings className="mr-2" />
+            <span>Settings</span>
+          </DropdownMenuItem>
+        </DropdownMenuGroup>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem asChild>
+          <Link href={`/${locale}/`}>
+             <LogOut className="mr-2" />
+             <span>Logout</span>
+          </Link>
+        </DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
+}
+
+export default function AdminDashboardLayout({ children }: { children: React.ReactNode }) {
+    const pathname = usePathname();
+    const locale = pathname.split('/')[1] || 'en';
+    const [isDeptSubmenuOpen, setIsDeptSubmenuOpen] = useState(pathname.startsWith(`/${locale}/admin/departments`));
+
+    const navItems = [
+        { href: "/admin/dashboard", icon: LayoutDashboard, label: "Dashboard" },
+        { href: "#", icon: Package, label: "Reports" },
+        { href: "#", icon: Users, label: "Users" },
+        { href: "#", icon: BarChart, label: "Analytics" },
+    ];
 
   return (
-    <div className="flex min-h-screen w-full flex-col bg-muted/40">
-      <aside className="fixed inset-y-0 left-0 z-10 hidden w-14 flex-col border-r bg-background sm:flex">
-        <nav className="flex flex-col items-center gap-4 px-2 sm:py-5">
-          <Link
-            href="/"
-            className="group flex h-9 w-9 shrink-0 items-center justify-center gap-2 rounded-full bg-primary text-lg font-semibold text-primary-foreground md:h-8 md:w-8 md:text-base"
-          >
-            <Package2 className="h-4 w-4 transition-all group-hover:scale-110" />
-            <span className="sr-only">CivitasAI</span>
+    <SidebarProvider>
+      <Sidebar>
+        <SidebarHeader>
+          <Link href={`/${locale}/admin/dashboard`} className="flex items-center gap-2 p-2">
+            <AppLogo />
+            <h2 className="text-xl font-semibold font-headline group-data-[collapsible=icon]:hidden">
+              CivitasAI Admin
+            </h2>
           </Link>
-          {navItems.map(item => (
-            <Link
-              key={item.label}
-              href={item.href}
-              className="flex h-9 w-9 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:text-foreground md:h-8 md:w-8"
-            >
-              <item.icon className="h-5 w-5" />
-              <span className="sr-only">{item.label}</span>
-            </Link>
-          ))}
-        </nav>
-        <nav className="mt-auto flex flex-col items-center gap-4 px-2 sm:py-5">
-          <Link
-            href="#"
-            className="flex h-9 w-9 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:text-foreground md:h-8 md:w-8"
-          >
-            <Settings className="h-5 w-5" />
-            <span className="sr-only">Settings</span>
-          </Link>
-        </nav>
-      </aside>
-      <div className="flex flex-col sm:gap-4 sm:py-4 sm:pl-14">
-        <header className="sticky top-0 z-30 flex h-14 items-center gap-4 border-b bg-background px-4 sm:static sm:h-auto sm:border-0 sm:bg-transparent sm:px-6">
-          <Sheet>
-            <SheetTrigger asChild>
-              <Button size="icon" variant="outline" className="sm:hidden">
-                <PanelLeft className="h-5 w-5" />
-                <span className="sr-only">Toggle Menu</span>
-              </Button>
-            </SheetTrigger>
-            <SheetContent side="left" className="sm:max-w-xs">
-              <nav className="grid gap-6 text-lg font-medium">
-                <Link
-                  href="/"
-                  className="group flex h-10 w-10 shrink-0 items-center justify-center gap-2 rounded-full bg-primary text-lg font-semibold text-primary-foreground md:text-base"
-                >
-                  <AppLogo />
-                  <span className="sr-only">CivitasAI</span>
-                </Link>
-                {navItems.map(item => (
-                    <Link key={item.label} href={item.href} className="flex items-center gap-4 px-2.5 text-muted-foreground hover:text-foreground">
-                        <item.icon className="h-5 w-5" />
-                        {item.label}
+        </SidebarHeader>
+        <SidebarContent>
+          <SidebarMenu>
+            {navItems.map((item) => (
+                <SidebarMenuItem key={item.label}>
+                <SidebarMenuButton asChild tooltip={item.label} isActive={pathname.startsWith(item.href)}>
+                    <Link href={item.href}>
+                    <item.icon />
+                    <span>{item.label}</span>
                     </Link>
-                ))}
-                 <Link href="#" className="flex items-center gap-4 px-2.5 text-muted-foreground hover:text-foreground">
-                    <Settings className="h-5 w-5" />
-                    Settings
+                </SidebarMenuButton>
+                </SidebarMenuItem>
+            ))}
+            <SidebarMenuItem>
+                 <SidebarMenuButton 
+                    onClick={() => setIsDeptSubmenuOpen(!isDeptSubmenuOpen)} 
+                    isActive={pathname.startsWith(`/${locale}/admin/departments`)}
+                    className="justify-between"
+                >
+                    <div className="flex items-center gap-2">
+                        <Building />
+                        <span>Departments</span>
+                    </div>
+                    <ChevronDown className={`transition-transform duration-200 ${isDeptSubmenuOpen ? 'rotate-180' : ''}`} />
+                </SidebarMenuButton>
+                {isDeptSubmenuOpen && (
+                    <SidebarMenuSub>
+                        <SidebarMenuSubItem>
+                             <SidebarMenuSubButton asChild isActive={pathname === `/${locale}/admin/departments`}>
+                                <Link href={`/${locale}/admin/departments`}>All Departments</Link>
+                            </SidebarMenuSubButton>
+                        </SidebarMenuSubItem>
+                        {mockDepartments.map((dept) => (
+                        <SidebarMenuSubItem key={dept.id}>
+                            <SidebarMenuSubButton asChild isActive={pathname === `/${locale}/admin/departments/${dept.id}`}>
+                                <Link href={`/${locale}/admin/departments/${dept.id}`}>{dept.name}</Link>
+                            </SidebarMenuSubButton>
+                        </SidebarMenuSubItem>
+                        ))}
+                  </SidebarMenuSub>
+                )}
+            </SidebarMenuItem>
+            <SidebarMenuItem>
+              <SidebarMenuButton asChild tooltip="Settings" isActive={pathname.startsWith(`/${locale}/admin/settings`)}>
+                <Link href="#">
+                  <Settings />
+                  <span>Settings</span>
                 </Link>
-              </nav>
-            </SheetContent>
-          </Sheet>
-          
-          <div className="hidden sm:block"><AppLogo /></div>
-
-          <div className="relative ml-auto flex-1 md:grow-0">
-            {/* Search can be added here if needed */}
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+          </SidebarMenu>
+        </SidebarContent>
+      </Sidebar>
+      <SidebarInset>
+        <header className="flex h-16 items-center gap-4 border-b bg-card px-4 sm:px-6 sticky top-0 z-30">
+          <SidebarTrigger className="md:hidden" />
+          <div className="flex-1">
+             <h1 className="text-xl font-semibold">Admin Dashboard</h1>
           </div>
-          <Button variant="outline" size="icon" className="ml-auto h-8 w-8">
-            <Bell className="h-4 w-4" />
-            <span className="sr-only">Toggle notifications</span>
-          </Button>
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <Button
-                variant="outline"
-                size="icon"
-                className="overflow-hidden rounded-full"
-              >
-                <Avatar className="h-8 w-8">
-                    {adminAvatar && <AvatarImage src={adminAvatar.imageUrl} alt="Admin Avatar" />}
-                    <AvatarFallback>A</AvatarFallback>
-                </Avatar>
-              </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="end">
-              <DropdownMenuLabel>Admin Account</DropdownMenuLabel>
-              <DropdownMenuSeparator />
-              <DropdownMenuItem>Settings</DropdownMenuItem>
-              <DropdownMenuItem>Support</DropdownMenuItem>
-              <DropdownMenuSeparator />
-              <DropdownMenuItem asChild>
-                <Link href="/">Logout</Link>
-              </DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
+          <AdminUserMenu />
         </header>
-        <main className="grid flex-1 items-start gap-4 p-4 sm:px-6 sm:py-0 md:gap-8">
+        <main className="flex-1 overflow-y-auto p-4 md:p-6 bg-background">
           {children}
         </main>
-      </div>
-    </div>
+      </SidebarInset>
+    </SidebarProvider>
   );
 }
