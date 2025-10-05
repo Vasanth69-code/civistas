@@ -59,7 +59,7 @@ export function HomePageContent() {
             <h1 className="font-headline text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl lg:text-7xl">
               {t('home_hero_title')}
             </h1>
-            <p className="mt-4 max-w-2xl text-lg text-primary-foreground/80 md:text-xl">
+            <p className="mt-4 max-w-2xl text-lg text-gray-200 md:text-xl">
               {t('home_hero_subtitle')}
             </p>
             <div className="mt-8 flex flex-wrap gap-4 justify-center">
