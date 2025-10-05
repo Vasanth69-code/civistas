@@ -1,11 +1,11 @@
+
 'use client';
 
 import { issueReports } from "@/lib/data";
-import { IssueReport } from "@/lib/types";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
 import { ChartConfig, ChartContainer, ChartTooltip, ChartTooltipContent } from "@/components/ui/chart";
 import { Bar, BarChart, CartesianGrid, XAxis, YAxis, Line, LineChart, ResponsiveContainer, Pie, PieChart, Cell } from "recharts";
-import { TrendingUp, CheckCircle, Clock, AlertTriangle } from "lucide-react";
+import { TrendingUp, CheckCircle, Clock, AlertTriangle, FileText } from "lucide-react";
 import { useMemo } from "react";
 import { format, subDays, startOfDay, differenceInDays } from 'date-fns';
 
@@ -110,25 +110,26 @@ export default function AdminAnalyticsPage() {
     count: { label: "Reports", color: "hsl(var(--chart-1))" },
   };
 
+  const totalReports = issueReports.length;
   const resolvedReports = issueReports.filter(i => i.status === 'Resolved').length;
-  const pendingReports = issueReports.length - resolvedReports;
+  const pendingReports = totalReports - resolvedReports;
 
   return (
     <div className="space-y-6">
        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
         <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Avg. Resolution Time</CardTitle>
-            <TrendingUp className="h-4 w-4 text-muted-foreground" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">{avgResolutionTime} Days</div>
-            <p className="text-xs text-muted-foreground">Calculated average</p>
-          </CardContent>
+            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                <CardTitle className="text-sm font-medium">Total Reports</CardTitle>
+                <FileText className="h-4 w-4 text-muted-foreground" />
+            </CardHeader>
+            <CardContent>
+                <div className="text-2xl font-bold">{totalReports}</div>
+                <p className="text-xs text-muted-foreground">in total</p>
+            </CardContent>
         </Card>
          <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Total Resolved</CardTitle>
+            <CardTitle className="text-sm font-medium">Resolved</CardTitle>
             <CheckCircle className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
@@ -138,7 +139,7 @@ export default function AdminAnalyticsPage() {
         </Card>
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Total Pending</CardTitle>
+            <CardTitle className="text-sm font-medium">Pending</CardTitle>
             <Clock className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
@@ -146,14 +147,14 @@ export default function AdminAnalyticsPage() {
              <p className="text-xs text-muted-foreground">Across all departments</p>
           </CardContent>
         </Card>
-         <Card>
+        <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Busiest Department</CardTitle>
+            <CardTitle className="text-sm font-medium">Avg. Resolution Time</CardTitle>
             <TrendingUp className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">{busiestDepartment}</div>
-            <p className="text-xs text-muted-foreground">Most reports this month</p>
+            <div className="text-2xl font-bold">{avgResolutionTime} Days</div>
+            <p className="text-xs text-muted-foreground">Calculated average</p>
           </CardContent>
         </Card>
       </div>
@@ -184,10 +185,10 @@ export default function AdminAnalyticsPage() {
           </CardHeader>
           <CardContent>
             <ChartContainer config={chartConfig} className="h-[300px] w-full">
-                <BarChart data={issuesBySeverity} layout="horizontal" margin={{ left: 20, right: 20 }}>
+                <BarChart data={issuesBySeverity} margin={{ left: 20, right: 20 }}>
                   <CartesianGrid vertical={false} />
-                  <XAxis dataKey="name" type="category" tickLine={false} axisLine={false} tickMargin={10} />
-                  <YAxis dataKey="value" type="number" />
+                  <XAxis dataKey="name" tickLine={false} axisLine={false} tickMargin={10} />
+                  <YAxis />
                   <ChartTooltip cursor={false} content={<ChartTooltipContent indicator="dot" />} />
                   <Bar dataKey="value" radius={4}>
                      {issuesBySeverity.map((entry, index) => (
@@ -201,7 +202,7 @@ export default function AdminAnalyticsPage() {
         <Card>
           <CardHeader>
             <CardTitle>Issues by Department</CardTitle>
-            <CardDescription>Number of open and closed issues per department.</CardDescription>
+            <CardDescription>Number of issues per department.</CardDescription>
           </CardHeader>
           <CardContent>
              <ChartContainer config={departmentChartConfig} className="h-[300px] w-full">
@@ -240,3 +241,5 @@ export default function AdminAnalyticsPage() {
     </div>
   );
 }
+
+    

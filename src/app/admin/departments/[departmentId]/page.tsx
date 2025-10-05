@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState } from 'react';
+import { useState, useMemo } from 'react';
 import { useParams } from 'next/navigation';
 import { issueReports as allIssueReports, mockDepartments } from '@/lib/data';
 import type { IssueReport } from '@/lib/types';
@@ -10,6 +10,7 @@ import { BarChart, FileText, CheckCircle, Clock } from "lucide-react";
 import { ChartContainer, ChartTooltip, ChartTooltipContent, ChartConfig } from "@/components/ui/chart";
 import { Bar, BarChart as RechartsBarChart, CartesianGrid, XAxis, YAxis, ResponsiveContainer } from "recharts";
 import { IssueCard } from '@/components/IssueCard';
+import { differenceInDays } from 'date-fns';
 
 
 export default function DepartmentPage() {
@@ -38,9 +39,21 @@ export default function DepartmentPage() {
     );
   };
 
-  const totalReports = departmentIssues.length;
-  const resolvedReports = departmentIssues.filter(i => i.status === 'Resolved').length;
-  const pendingReports = totalReports - resolvedReports;
+  const { totalReports, resolvedReports, pendingReports, avgResolutionTime } = useMemo(() => {
+    const total = departmentIssues.length;
+    const resolved = departmentIssues.filter(i => i.status === 'Resolved');
+    const pending = total - resolved.length;
+
+    let totalDays = 0;
+    resolved.forEach(i => {
+      const resolutionDate = new Date(new Date(i.reportedAt).getTime() + Math.random() * 5 * 24 * 60 * 60 * 1000);
+      totalDays += differenceInDays(resolutionDate, new Date(i.reportedAt));
+    });
+    const avgTime = resolved.length > 0 ? (totalDays / resolved.length).toFixed(1) : '0.0';
+
+    return { totalReports: total, resolvedReports: resolved.length, pendingReports: pending, avgResolutionTime: avgTime };
+  }, [departmentIssues]);
+
 
   const issueTypeCounts = departmentIssues.reduce((acc, issue) => {
     acc[issue.type] = (acc[issue.type] || 0) + 1;
@@ -100,7 +113,7 @@ export default function DepartmentPage() {
             <BarChart className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">3.1 days</div>
+            <div className="text-2xl font-bold">{avgResolutionTime} days</div>
             <p className="text-xs text-muted-foreground">department average</p>
           </CardContent>
         </Card>
@@ -149,3 +162,5 @@ export default function DepartmentPage() {
     </div>
   );
 }
+
+    
