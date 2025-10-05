@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useMemo } from 'react';
@@ -28,6 +29,7 @@ const categoryEmojis: Record<string, string> = {
   Streetlight: '💡',
   Traffic: '🚦',
   Water: '💧',
+  Electrical: '⚡',
   Other: '❓',
 };
 
@@ -48,6 +50,42 @@ const getMarkerContent = (issue: IssueReport, viewMode: ViewMode) => {
   }
   return <div className="text-2xl cursor-pointer">{categoryEmojis[issue.category] || categoryEmojis.Other}</div>;
 };
+
+const MapLegend = ({ viewMode }: { viewMode: ViewMode }) => {
+    let items;
+    switch (viewMode) {
+        case 'status':
+            items = Object.entries(statusColors);
+            break;
+        case 'priority':
+            items = Object.entries(severityColors);
+            break;
+        case 'category':
+            items = Object.entries(categoryEmojis);
+            break;
+        default:
+            return null;
+    }
+
+    return (
+        <div className="absolute bottom-2 left-2 z-10 bg-background/80 p-2 rounded-md shadow-lg backdrop-blur-sm">
+            <h4 className="text-xs font-bold mb-1">Legend</h4>
+            <div className="grid grid-cols-2 gap-x-2 gap-y-1">
+                {items.map(([key, value]) => (
+                    <div key={key} className="flex items-center gap-1">
+                        {viewMode === 'category' ? (
+                             <span className="text-sm">{value}</span>
+                        ) : (
+                            <div className="w-3 h-3 rounded-full" style={{ backgroundColor: value }}></div>
+                        )}
+                        <span className="text-xs">{key}</span>
+                    </div>
+                ))}
+            </div>
+        </div>
+    );
+};
+
 
 export default function DynamicIssueMap({ reports }: { reports: IssueReport[] }) {
   const [viewMode, setViewMode] = useState<ViewMode>('status');
@@ -116,6 +154,8 @@ export default function DynamicIssueMap({ reports }: { reports: IssueReport[] })
           </div>
         </RadioGroup>
       </div>
+
+      <MapLegend viewMode={viewMode} />
     </div>
   );
 }
