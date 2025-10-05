@@ -3,22 +3,11 @@
  * @fileOverview A conversational AI flow for the CivisAI chatbot.
  *
  * - chat - A function that handles the chat interaction.
- * - ChatInput - The input type for the chat function.
- * - ChatOutput - The return type for the chat function.
  */
 
 import {ai} from '@/ai/genkit';
-import {z} from 'genkit';
+import {ChatInput, ChatInputSchema, ChatOutput, ChatOutputSchema} from './chat.types';
 
-export const ChatInputSchema = z.object({
-  query: z.string(),
-});
-export type ChatInput = z.infer<typeof ChatInputSchema>;
-
-export const ChatOutputSchema = z.object({
-  response: z.string(),
-});
-export type ChatOutput = z.infer<typeof ChatOutputSchema>;
 
 export async function chat(input: ChatInput): Promise<ChatOutput> {
     return chatFlow(input);

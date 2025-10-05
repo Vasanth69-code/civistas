@@ -8,7 +8,8 @@ import * as z from "zod";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 
-import { classifyCivicIssue, ClassifyCivicIssueOutput } from "@/ai/flows/classify-civic-issue";
+import { classifyCivicIssue } from "@/ai/flows/classify-civic-issue";
+import { ClassifyCivicIssueOutput } from "@/ai/flows/classify-civic-issue.types";
 import { routeIssueToDepartment } from "@/ai/flows/route-issue-to-department";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
