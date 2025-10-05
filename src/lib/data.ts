@@ -11,6 +11,19 @@ const getImageHint = (id: string) => {
     return image ? image.imageHint : '';
 }
 
+export const mockDepartments = [
+    { id: 'public-works', name: 'Public Works' },
+    { id: 'sanitation', name: 'Sanitation' },
+    { id: 'transportation', name: 'Transportation' },
+    { id: 'parks-recreation', name: 'Parks & Recreation' },
+    { id: 'water-department', name: 'Water Department' },
+    { id: 'code-enforcement', name: 'Code Enforcement' },
+    { id: 'animal-control', name: 'Animal Control' },
+    { id: 'general-services', name: 'General Services' },
+    { id: 'police-department', name: 'Police Department' },
+    { id: 'fire-department', name: 'Fire Department' },
+  ];
+
 export const mockIssues: Issue[] = [
   {
     id: 'ISS-001',

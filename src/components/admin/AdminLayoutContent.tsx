@@ -12,8 +12,7 @@ import { usePathname } from 'next/navigation';
 import { useState } from 'react';
 import { Input } from '@/components/ui/input';
 import LanguageSwitcher from '../LanguageSwitcher';
-
-const mockDepartments: { id: string; name: string }[] = [];
+import { mockDepartments } from '@/lib/data';
 
 function AdminUserMenu({ inHeader }: { inHeader?: boolean }) {
   const { t } = useTranslation();
@@ -109,9 +108,9 @@ export function AdminLayoutContent({ children }: { children: React.ReactNode }) 
 
     const navItems = [
         { href: `/admin/dashboard`, icon: LayoutDashboard, label: t('admin_nav_dashboard') },
-        { href: "#", icon: Package, label: t('admin_nav_reports') },
-        { href: "#", icon: Users, label: t('admin_nav_users') },
-        { href: "#", icon: BarChart, label: t('admin_nav_analytics') },
+        { href: "/admin/reports", icon: Package, label: t('admin_nav_reports') },
+        { href: "/admin/users", icon: Users, label: t('admin_nav_users') },
+        { href: "/admin/analytics", icon: BarChart, label: t('admin_nav_analytics') },
     ];
 
   return (
@@ -172,7 +171,7 @@ export function AdminLayoutContent({ children }: { children: React.ReactNode }) 
              <SidebarMenu>
                  <SidebarMenuItem>
                     <SidebarMenuButton asChild tooltip={t('admin_nav_settings')} isActive={pathname.startsWith(`/admin/settings`)}>
-                        <Link href="#">
+                        <Link href="/admin/settings">
                         <Settings />
                         <span>{t('admin_nav_settings')}</span>
                         </Link>

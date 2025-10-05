@@ -9,6 +9,7 @@ import { useRouter } from "next/navigation";
 import Image from "next/image";
 
 import { classifyCivicIssue, ClassifyCivicIssueOutput } from "@/ai/flows/classify-civic-issue";
+import { routeIssueToDepartment } from "@/ai/flows/route-issue-to-department";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
@@ -100,8 +101,8 @@ export default function ReportIssueForm() {
     }
   };
   
-  const onSubmit = (values: z.infer<typeof formSchema>) => {
-    if (!imageDataUri || !aiResult) {
+  const onSubmit = async (values: z.infer<typeof formSchema>) => {
+    if (!imageDataUri || !aiResult || !aiResult.issueType) {
       toast({
         title: "Missing Information",
         description: "Please upload and analyze an image before submitting.",
@@ -110,30 +111,46 @@ export default function ReportIssueForm() {
       return;
     }
 
-    const newReport = {
-      ...values,
-      id: `ISS-${Date.now()}`,
-      status: 'Reported' as const,
-      reportedAt: new Date().toISOString(),
-      reporter: 'Jane Doe', // Placeholder
-      imageUrl: imageDataUri,
-      imageHint: aiResult.tags?.join(' ') || 'civic issue',
-      latitude: values.location.latitude ?? 0,
-      longitude: values.location.longitude ?? 0,
-      location: values.location.address,
-      upvotes: 0,
-      comments: [],
-      category: aiResult.issueType as any || 'Other',
-      department: 'Unassigned', // This could be set by another flow
-    };
+    try {
+        const departmentResult = await routeIssueToDepartment({
+            photoDataUri: imageDataUri,
+            description: values.description,
+            category: aiResult.issueType,
+        });
 
-    addIssueReport(newReport);
-    
-    toast({
-        title: "Report Submitted!",
-        description: "Thank you for helping improve your community.",
-    });
-    router.push('/dashboard/issues');
+        const newReport = {
+        ...values,
+        id: `ISS-${Date.now()}`,
+        status: 'Reported' as const,
+        reportedAt: new Date().toISOString(),
+        reporter: 'Jane Doe', // Placeholder
+        imageUrl: imageDataUri,
+        imageHint: aiResult.tags?.join(' ') || 'civic issue',
+        latitude: values.location.latitude ?? 0,
+        longitude: values.location.longitude ?? 0,
+        location: values.location.address,
+        upvotes: 0,
+        comments: [],
+        category: aiResult.issueType as any || 'Other',
+        department: departmentResult.department,
+        };
+
+        addIssueReport(newReport);
+        
+        toast({
+            title: "Report Submitted!",
+            description: `Thank you! Your report has been routed to the ${departmentResult.department}.`,
+        });
+        router.push('/dashboard/issues');
+
+    } catch (error) {
+        console.error("Department Routing Error:", error);
+        toast({
+            title: "Submission Failed",
+            description: "Could not route the issue to a department. Please try again.",
+            variant: "destructive",
+        });
+    }
   };
 
   return (
@@ -264,5 +281,3 @@ export default function ReportIssueForm() {
     </Card>
   );
 }
-
-    
