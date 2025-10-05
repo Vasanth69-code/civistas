@@ -2,6 +2,7 @@ import type {Metadata} from 'next';
 import './globals.css';
 import { Toaster } from "@/components/ui/toaster"
 import I18nProvider from '@/components/I18nProvider';
+import { Chatbot } from '@/components/Chatbot';
 
 export const metadata: Metadata = {
   title: 'CivicAI',
@@ -24,6 +25,7 @@ export default function RootLayout({
       <body className="font-body antialiased">
         <I18nProvider>
           {children}
+          <Chatbot />
           <Toaster />
         </I18nProvider>
       </body>
