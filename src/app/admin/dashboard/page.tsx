@@ -1,11 +1,13 @@
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { mockIssues, type Issue } from "@/lib/data";
+import { mockIssues } from "@/lib/data";
 import { BarChart, FileText, CheckCircle, Clock } from "lucide-react";
 import Image from "next/image";
 import { ChartContainer, ChartTooltip, ChartTooltipContent, ChartConfig } from "@/components/ui/chart";
 import { Bar, BarChart as RechartsBarChart, CartesianGrid, XAxis, YAxis, ResponsiveContainer } from "recharts";
+import type { Issue } from '@/lib/types';
+
 
 const issueTypeCounts = mockIssues.reduce((acc, issue) => {
   acc[issue.type] = (acc[issue.type] || 0) + 1;

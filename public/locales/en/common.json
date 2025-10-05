@@ -1,0 +1,28 @@
+{
+  "HomePage": {
+    "title": "CivitasAI",
+    "subtitle": "Empowering citizens and smart cities. Report issues, track progress, and build a better community together.",
+    "citizenLogin": "Citizen Login",
+    "adminLogin": "Admin Login",
+    "startReporting": "Start Reporting",
+    "adminDashboard": "Admin Dashboard"
+  },
+  "AdminLoginPage": {
+    "title": "Admin Login",
+    "description": "Enter your email below to login to your account.",
+    "emailLabel": "Email",
+    "passwordLabel": "Password",
+    "signInButton": "Sign in",
+    "notAdmin": "Not an admin?",
+    "citizenPortalLink": "Citizen Portal"
+  },
+  "CitizenLoginPage": {
+    "title": "Citizen Portal",
+    "description": "Enter your name and mobile number to access your dashboard or report an issue.",
+    "nameLabel": "Name",
+    "mobileLabel": "Mobile Number",
+    "loginButton": "Login / Register",
+    "isAdmin": "Are you an administrator?",
+    "adminLoginLink": "Admin Login"
+  }
+}
