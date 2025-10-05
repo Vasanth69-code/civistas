@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from "react";
@@ -165,10 +166,6 @@ export default function ReportIssueForm() {
                   </div>
                   <div className="flex flex-col sm:flex-row items-center gap-2">
                     <LiveCapture onCapture={handleLiveCapture} />
-                     <Button type="button" onClick={handleAnalyze} disabled={!imagePreview || isAnalyzing} className="w-full">
-                      {isAnalyzing ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Bot className="mr-2 h-4 w-4" />}
-                      {isAnalyzing ? "Analyzing..." : "Analyze with AI"}
-                    </Button>
                   </div>
                 </div>
                 <div className="space-y-4">
@@ -193,12 +190,16 @@ export default function ReportIssueForm() {
                       <FormItem>
                         <FormLabel>Description</FormLabel>
                         <FormControl>
-                          <Textarea placeholder="Describe the issue in detail..." {...field} rows={4} />
+                          <Textarea placeholder="Describe the issue in detail, or let AI do it for you after uploading an image." {...field} rows={4} />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
                     )}
                   />
+                  <Button type="button" onClick={handleAnalyze} disabled={!imagePreview || isAnalyzing} className="w-full">
+                    {isAnalyzing ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Bot className="mr-2 h-4 w-4" />}
+                    {isAnalyzing ? "Analyzing..." : "Analyze with AI & Fill Details"}
+                  </Button>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <FormField
                       control={form.control}
@@ -263,3 +264,5 @@ export default function ReportIssueForm() {
     </Card>
   );
 }
+
+    
