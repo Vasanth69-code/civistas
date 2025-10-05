@@ -1,5 +1,6 @@
 'use client';
 
+import { useTranslation } from 'react-i18next';
 import { AppLogo } from '@/components/app-logo';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
@@ -29,8 +30,10 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Input } from '@/components/ui/input';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
+import LanguageSwitcher from '../LanguageSwitcher';
 
 function UserMenu({ inHeader }: { inHeader?: boolean }) {
+  const { t } = useTranslation();
   const userAvatar = PlaceHolderImages.find((img) => img.id === 'user-avatar-1');
 
   if (!inHeader) {
@@ -59,14 +62,14 @@ function UserMenu({ inHeader }: { inHeader?: boolean }) {
           <DropdownMenuGroup>
             <DropdownMenuItem>
               <Settings className="mr-2" />
-              <span>Settings</span>
+              <span>{t('dashboard_user_menu_profile')}</span>
             </DropdownMenuItem>
           </DropdownMenuGroup>
           <DropdownMenuSeparator />
           <DropdownMenuItem asChild>
             <Link href="/">
               <LogOut className="mr-2" />
-              <span>Logout</span>
+              <span>{t('dashboard_user_menu_logout')}</span>
             </Link>
           </DropdownMenuItem>
         </DropdownMenuContent>
@@ -95,14 +98,14 @@ function UserMenu({ inHeader }: { inHeader?: boolean }) {
         <DropdownMenuGroup>
           <DropdownMenuItem>
             <Settings className="mr-2" />
-            <span>Profile</span>
+            <span>{t('dashboard_user_menu_profile')}</span>
           </DropdownMenuItem>
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
         <DropdownMenuItem asChild>
           <Link href="/">
             <LogOut className="mr-2" />
-            <span>Logout</span>
+            <span>{t('dashboard_user_menu_logout')}</span>
           </Link>
         </DropdownMenuItem>
       </DropdownMenuContent>
@@ -112,20 +115,21 @@ function UserMenu({ inHeader }: { inHeader?: boolean }) {
 
 export function DashboardLayoutContent({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
+  const { t } = useTranslation();
 
   const navItems = [
-    { href: `/dashboard`, icon: LayoutDashboard, label: 'Dashboard' },
-    { href: `/dashboard/report`, icon: FilePenLine, label: 'Report an Issue' },
-    { href: `/dashboard/issues`, icon: List, label: 'All Issues' },
-    { href: `/dashboard/analytics`, icon: BarChart, label: 'Analytics' },
+    { href: `/dashboard`, icon: LayoutDashboard, label: t('dashboard_nav_dashboard') },
+    { href: `/dashboard/report`, icon: FilePenLine, label: t('dashboard_nav_report_issue') },
+    { href: `/dashboard/issues`, icon: List, label: t('dashboard_nav_all_issues') },
+    { href: `/dashboard/analytics`, icon: BarChart, label: t('dashboard_nav_analytics') },
   ];
 
   const getPageTitle = () => {
-    if (pathname.endsWith('/report')) return 'Report a New Issue';
-    if (pathname.endsWith('/issues')) return 'All Reported Issues';
-    if (pathname.endsWith('/analytics')) return 'Your Impact & Analytics';
-    if (pathname.endsWith('/dashboard')) return 'Dashboard';
-    return 'Citizen Portal';
+    if (pathname.endsWith('/report')) return t('dashboard_nav_report_issue');
+    if (pathname.endsWith('/issues')) return t('dashboard_nav_all_issues');
+    if (pathname.endsWith('/analytics')) return t('dashboard_nav_analytics');
+    if (pathname.endsWith('/dashboard')) return t('dashboard_nav_dashboard');
+    return t('citizen_login_title');
   };
 
   return (
@@ -153,10 +157,10 @@ export function DashboardLayoutContent({ children }: { children: React.ReactNode
         <SidebarFooter>
           <SidebarMenu>
             <SidebarMenuItem>
-              <SidebarMenuButton asChild tooltip={'Settings'} isActive={pathname.startsWith(`/settings`)}>
+              <SidebarMenuButton asChild tooltip={t('dashboard_nav_settings')} isActive={pathname.startsWith(`/settings`)}>
                 <Link href="#">
                   <Settings />
-                  <span>Settings</span>
+                  <span>{t('dashboard_nav_settings')}</span>
                 </Link>
               </SidebarMenuButton>
             </SidebarMenuItem>
@@ -174,10 +178,11 @@ export function DashboardLayoutContent({ children }: { children: React.ReactNode
             <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
             <Input
               type="search"
-              placeholder={'Search reports...'}
+              placeholder={t('dashboard_search_placeholder')}
               className="w-full rounded-lg bg-background pl-8 md:w-[200px] lg:w-[320px]"
             />
           </div>
+          <LanguageSwitcher />
           <Button variant="ghost" size="icon" className="rounded-full">
             <Bell className="h-5 w-5" />
             <span className="sr-only">{'Toggle notifications'}</span>

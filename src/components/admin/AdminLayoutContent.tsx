@@ -1,5 +1,6 @@
 'use client';
 
+import { useTranslation } from 'react-i18next';
 import { AppLogo } from '@/components/app-logo';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
@@ -10,10 +11,12 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useState } from 'react';
 import { Input } from '@/components/ui/input';
+import LanguageSwitcher from '../LanguageSwitcher';
 
 const mockDepartments: { id: string; name: string }[] = [];
 
 function AdminUserMenu({ inHeader }: { inHeader?: boolean }) {
+  const { t } = useTranslation();
   const pathname = usePathname();
 
   if (!inHeader) {
@@ -46,14 +49,14 @@ function AdminUserMenu({ inHeader }: { inHeader?: boolean }) {
           <DropdownMenuGroup>
             <DropdownMenuItem>
               <Settings className="mr-2" />
-              <span>Settings</span>
+              <span>{t('admin_nav_settings')}</span>
             </DropdownMenuItem>
           </DropdownMenuGroup>
           <DropdownMenuSeparator />
           <DropdownMenuItem asChild>
             <Link href={`/`}>
                <LogOut className="mr-2" />
-               <span>Logout</span>
+               <span>{t('admin_user_menu_logout')}</span>
             </Link>
           </DropdownMenuItem>
         </DropdownMenuContent>
@@ -84,14 +87,14 @@ function AdminUserMenu({ inHeader }: { inHeader?: boolean }) {
         <DropdownMenuGroup>
           <DropdownMenuItem>
             <Settings className="mr-2" />
-            <span>Settings</span>
+            <span>{t('admin_nav_settings')}</span>
           </DropdownMenuItem>
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
         <DropdownMenuItem asChild>
           <Link href={`/`}>
              <LogOut className="mr-2" />
-             <span>Logout</span>
+             <span>{t('admin_user_menu_logout')}</span>
           </Link>
         </DropdownMenuItem>
       </DropdownMenuContent>
@@ -100,14 +103,15 @@ function AdminUserMenu({ inHeader }: { inHeader?: boolean }) {
 }
 
 export function AdminLayoutContent({ children }: { children: React.ReactNode }) {
+    const { t } = useTranslation();
     const pathname = usePathname();
     const [isDeptSubmenuOpen, setIsDeptSubmenuOpen] = useState(pathname.startsWith(`/admin/departments`));
 
     const navItems = [
-        { href: `/admin/dashboard`, icon: LayoutDashboard, label: "Dashboard" },
-        { href: "#", icon: Package, label: "Reports" },
-        { href: "#", icon: Users, label: "Users" },
-        { href: "#", icon: BarChart, label: "Analytics" },
+        { href: `/admin/dashboard`, icon: LayoutDashboard, label: t('admin_nav_dashboard') },
+        { href: "#", icon: Package, label: t('admin_nav_reports') },
+        { href: "#", icon: Users, label: t('admin_nav_users') },
+        { href: "#", icon: BarChart, label: t('admin_nav_analytics') },
     ];
 
   return (
@@ -117,7 +121,7 @@ export function AdminLayoutContent({ children }: { children: React.ReactNode }) 
           <Link href={`/admin/dashboard`} className="flex items-center gap-2 p-2">
             <AppLogo />
             <h2 className="text-xl font-semibold font-headline group-data-[collapsible=icon]:hidden">
-              CivitasAI
+              {t('appName')}
             </h2>
           </Link>
         </SidebarHeader>
@@ -141,7 +145,7 @@ export function AdminLayoutContent({ children }: { children: React.ReactNode }) 
                 >
                     <div className="flex items-center gap-2">
                         <Building />
-                        <span>Departments</span>
+                        <span>{t('admin_nav_departments')}</span>
                     </div>
                     <ChevronDown className={`transition-transform duration-200 group-data-[collapsible=icon]:hidden ${isDeptSubmenuOpen ? 'rotate-180' : ''}`} />
                 </SidebarMenuButton>
@@ -149,7 +153,7 @@ export function AdminLayoutContent({ children }: { children: React.ReactNode }) 
                     <SidebarMenuSub>
                         <SidebarMenuSubItem>
                              <SidebarMenuSubButton asChild isActive={pathname === `/admin/departments`}>
-                                <Link href={`/admin/departments`}>All Departments</Link>
+                                <Link href={`/admin/departments`}>{t('admin_nav_all_departments')}</Link>
                             </SidebarMenuSubButton>
                         </SidebarMenuSubItem>
                         {mockDepartments.map((dept) => (
@@ -167,10 +171,10 @@ export function AdminLayoutContent({ children }: { children: React.ReactNode }) 
         <SidebarFooter>
              <SidebarMenu>
                  <SidebarMenuItem>
-                    <SidebarMenuButton asChild tooltip="Settings" isActive={pathname.startsWith(`/admin/settings`)}>
+                    <SidebarMenuButton asChild tooltip={t('admin_nav_settings')} isActive={pathname.startsWith(`/admin/settings`)}>
                         <Link href="#">
                         <Settings />
-                        <span>Settings</span>
+                        <span>{t('admin_nav_settings')}</span>
                         </Link>
                     </SidebarMenuButton>
                 </SidebarMenuItem>
@@ -182,7 +186,7 @@ export function AdminLayoutContent({ children }: { children: React.ReactNode }) 
         <header className="flex h-16 items-center gap-4 border-b bg-card px-4 sm:px-6 sticky top-0 z-30">
           <SidebarTrigger className="md:hidden" />
           <div className="flex-1">
-             <h1 className="text-xl font-semibold">Dashboard</h1>
+             <h1 className="text-xl font-semibold">{t('admin_nav_dashboard')}</h1>
           </div>
           <div className="relative flex-1 md:grow-0">
             <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
@@ -192,6 +196,7 @@ export function AdminLayoutContent({ children }: { children: React.ReactNode }) 
               className="w-full rounded-lg bg-background pl-8 md:w-[200px] lg:w-[320px]"
             />
           </div>
+          <LanguageSwitcher />
           <Button variant="ghost" size="icon" className="rounded-full">
             <Bell className="h-5 w-5" />
             <span className="sr-only">Toggle notifications</span>
