@@ -16,7 +16,7 @@ export default function CitizenDashboard() {
   return (
     <>
       <div className="flex items-center justify-between">
-        <h1 className="font-headline text-3xl font-bold">My Reports</h1>
+        <h1 className="font-headline text-3xl font-bold tracking-tight">My Reports</h1>
         <Button asChild>
           <Link href="/dashboard/report">
             <PlusCircle className="mr-2 h-4 w-4" /> Report New Issue
