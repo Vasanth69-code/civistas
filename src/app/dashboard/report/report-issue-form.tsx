@@ -11,6 +11,7 @@ import Image from "next/image";
 import { classifyCivicIssue } from "@/ai/flows/classify-civic-issue";
 import { ClassifyCivicIssueOutput } from "@/ai/flows/classify-civic-issue.types";
 import { routeIssueToDepartment } from "@/ai/flows/route-issue-to-department";
+import { sendNotification } from "@/ai/flows/send-notification";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
@@ -136,9 +137,10 @@ export default function ReportIssueForm() {
             category: aiResult.issueType,
         });
 
+        const reportId = `ISS-${Date.now()}`;
         const newReport = {
         ...values,
-        id: `ISS-${Date.now()}`,
+        id: reportId,
         status: 'Reported' as const,
         reportedAt: new Date().toISOString(),
         reporter: 'Jane Doe', // Placeholder
@@ -159,13 +161,23 @@ export default function ReportIssueForm() {
             title: "Report Submitted!",
             description: `Thank you! Your report has been routed to the ${departmentResult.department}.`,
         });
+
+        // Send notification
+        const notificationMessage = `✅ Hello! Your civic report has been submitted.\nReport ID: ${reportId}\nIssue: ${newReport.title}\nLocation: ${newReport.location}\nWe’ll notify you once it’s solved.`;
+        
+        await sendNotification({
+            phone: "+15551234567", // Placeholder phone number
+            hasWhatsApp: true, // Placeholder
+            message: notificationMessage,
+        });
+        
         router.push('/dashboard/issues');
 
     } catch (error) {
-        console.error("Department Routing Error:", error);
+        console.error("Submission or Notification Error:", error);
         toast({
             title: "Submission Failed",
-            description: "Could not route the issue to a department. Please try again.",
+            description: "Could not submit your report. Please try again.",
             variant: "destructive",
         });
     }
