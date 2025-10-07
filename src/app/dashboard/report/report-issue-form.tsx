@@ -2,7 +2,7 @@
 "use client";
 
 import { useState } from "react";
-import { useForm } from "react-hook-form";
+import { useForm } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 import { useRouter } from "next/navigation";
@@ -20,7 +20,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
 import { Badge } from "@/components/ui/badge";
-import { Bot, Loader2, Upload, AlertCircle } from "lucide-react";
+import { Bot, Loader2, Upload, AlertCircle, Check } from "lucide-react";
 import { GoogleMapsLocation, LocationData } from "@/components/GoogleMapsLocation";
 import { LiveCapture } from "@/components/LiveCapture";
 import { addIssueReport } from "@/lib/data";
@@ -38,7 +38,7 @@ export default function ReportIssueForm() {
   const [imageDataUri, setImageDataUri] = useState<string | null>(null);
   const [isAnalyzing, setIsAnalyzing] = useState(false);
   const [aiResult, setAiResult] = useState<Partial<ClassifyCivicIssueOutput> | null>(null);
-  const [isSubmittable, setIsSubmittable] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const router = useRouter();
   const { toast } = useToast();
 
@@ -68,8 +68,7 @@ export default function ReportIssueForm() {
       const dataUri = reader.result as string;
       setImagePreview(URL.createObjectURL(file));
       setImageDataUri(dataUri);
-      setAiResult(null); // Reset AI result when new image is uploaded
-      setIsSubmittable(false); // Reset submittable state
+      setAiResult(null); 
     };
     reader.readAsDataURL(file);
   }
@@ -84,7 +83,6 @@ export default function ReportIssueForm() {
       return;
     }
     setIsAnalyzing(true);
-    setIsSubmittable(false);
     try {
       const result = await classifyCivicIssue({ photoDataUri: imageDataUri });
       setAiResult(result);
@@ -95,7 +93,6 @@ export default function ReportIssueForm() {
         if(result.severity !== 'N/A') {
           form.setValue("severity", result.severity);
         }
-        setIsSubmittable(true);
         toast({
           title: "Analysis Complete",
           description: "AI has filled in the details. Please review and submit.",
@@ -121,14 +118,16 @@ export default function ReportIssueForm() {
   };
   
   const onSubmit = async (values: z.infer<typeof formSchema>) => {
-    if (!imageDataUri || !aiResult || !aiResult.issueType) {
+    if (!imageDataUri || !aiResult?.isCivicIssue || !aiResult.issueType) {
       toast({
         title: "Missing Information",
-        description: "Please upload and analyze an image before submitting.",
+        description: "Please upload and analyze a valid image before submitting.",
         variant: "destructive",
       });
       return;
     }
+    setIsSubmitting(true);
+    let newReportId: string | null = null;
 
     try {
         const departmentResult = await routeIssueToDepartment({
@@ -138,12 +137,14 @@ export default function ReportIssueForm() {
         });
 
         const reportId = `ISS-${Date.now()}`;
+        newReportId = reportId;
+        
         const newReport = {
         ...values,
         id: reportId,
         status: 'Reported' as const,
         reportedAt: new Date().toISOString(),
-        reporter: 'Jane Doe', // Placeholder
+        reporter: 'Jane Doe', 
         imageUrl: imageDataUri,
         imageHint: aiResult.tags?.join(' ') || 'civic issue',
         latitude: values.location.latitude ?? 0,
@@ -162,14 +163,22 @@ export default function ReportIssueForm() {
             description: `Thank you! Your report has been routed to the ${departmentResult.department}.`,
         });
 
-        // Send notification
         const notificationMessage = `✅ Hello! Your civic report has been submitted.\nReport ID: ${reportId}\nIssue: ${newReport.title}\nLocation: ${newReport.location}\nWe’ll notify you once it’s solved.`;
         
-        await sendNotification({
-            phone: "+15551234567", // Placeholder phone number
-            hasWhatsApp: true, // Placeholder
+        const notificationResult = await sendNotification({
+            phone: "+919999999999", 
+            hasWhatsApp: true,
             message: notificationMessage,
         });
+
+        if (!notificationResult.success) {
+            console.warn("Notification sending failed but report was submitted:", notificationResult.error);
+            toast({
+                title: "Report Submitted (Notification Failed)",
+                description: "Your report was submitted, but we couldn't send a confirmation.",
+                variant: "destructive",
+            });
+        }
         
         router.push('/dashboard/issues');
 
@@ -177,9 +186,11 @@ export default function ReportIssueForm() {
         console.error("Submission or Notification Error:", error);
         toast({
             title: "Submission Failed",
-            description: "Could not submit your report. Please try again.",
+            description: `Could not submit your report. ${error instanceof Error ? error.message : ""}`,
             variant: "destructive",
         });
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
@@ -213,6 +224,10 @@ export default function ReportIssueForm() {
                   </div>
                   <div className="flex flex-col sm:flex-row items-center gap-2">
                     <LiveCapture onCapture={handleLiveCapture} />
+                    <Button type="button" onClick={handleAnalyze} disabled={!imagePreview || isAnalyzing} className="w-full">
+                      {isAnalyzing ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Bot className="mr-2 h-4 w-4" />}
+                      {isAnalyzing ? "Analyzing..." : "Analyze with AI"}
+                    </Button>
                   </div>
                 </div>
                 <div className="space-y-4">
@@ -243,10 +258,7 @@ export default function ReportIssueForm() {
                       </FormItem>
                     )}
                   />
-                  <Button type="button" onClick={handleAnalyze} disabled={!imagePreview || isAnalyzing} className="w-full">
-                    {isAnalyzing ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Bot className="mr-2 h-4 w-4" />}
-                    {isAnalyzing ? "Analyzing..." : "Analyze with AI & Fill Details"}
-                  </Button>
+                  
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <FormField
                       control={form.control}
@@ -313,7 +325,10 @@ export default function ReportIssueForm() {
                 />
 
 
-              <Button type="submit" className="w-full" disabled={!isSubmittable}>Submit Report</Button>
+              <Button type="submit" className="w-full" disabled={isSubmitting || !aiResult?.isCivicIssue}>
+                {isSubmitting ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Check className="mr-2 h-4 w-4" />}
+                {isSubmitting ? "Submitting..." : "Submit Report"}
+              </Button>
             </form>
           </Form>
       </CardContent>
