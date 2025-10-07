@@ -125,16 +125,15 @@ export default function DynamicIssueMap({ reports }: { reports: IssueReport[] })
 
     if (feature.properties?.cluster) {
       const clusterId = feature.properties.cluster_id;
-      const point_count = feature.properties.point_count;
       
       if (map) {
           const source = map.getSource('issues') as maplibregl.GeoJSONSource;
           if(source && typeof source.getClusterExpansionZoom === 'function') {
             source.getClusterExpansionZoom(clusterId, (err, zoom) => {
-                if (err) return;
+                if (err || !feature.geometry || feature.geometry.type !== 'Point') return;
 
                 map.easeTo({
-                    center: (feature.geometry as GeoJSON.Point).coordinates as LngLatLike,
+                    center: feature.geometry.coordinates as LngLatLike,
                     zoom: zoom,
                 });
             });
