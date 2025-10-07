@@ -1,0 +1,98 @@
+/**
+ * @file Firebase Security Rules for CivitasAI Firestore Database
+ *
+ * @corePhilosophy This ruleset enforces a strict user-ownership model for citizen data and a role-based model for admin data.  Citizens can only access their own profile data and their submitted reports.  Admins are granted elevated privileges based on the presence of a document in the `/roles_admin/{uid}` collection.
+ * @dataStructure Data is organized hierarchically, with citizen profiles stored under `/citizens/{citizenId}` and their reports stored in a subcollection `/citizens/{citizenId}/reports/{reportId}`. Admin profiles are stored under `/admins/{adminId}`. A `/roles_admin/{uid}` collection grants admin privileges.
+ * @keySecurityDecisions
+ *   - User listing is disallowed for both citizens and admins.
+ *   - All writes are protected by authorization checks, preventing unauthorized data modification.
+ *   - A dedicated collection `/roles_admin/{uid}` manages admin privileges. The existence of a document in this collection grants admin status.
+ *   - To create simpler, more performant rules, the `citizenId` is denormalized into each `Report` document.
+ */
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    /**
+     * @description Enforces path-based ownership for citizen profiles. Only the authenticated user with a matching UID can read or write their profile data.
+     * @path /citizens/{citizenId}
+     * @allow (create, update, delete) - Authenticated user with UID 'user123' creates a profile at /citizens/user123
+     * @allow (get, list) - Authenticated user with UID 'user123' reads their profile at /citizens/user123
+     * @deny (create, update, delete) - Authenticated user with UID 'user456' attempts to create/update/delete a profile at /citizens/user123
+     * @deny (get, list) - Authenticated user with UID 'user456' attempts to read profile data at /citizens/user123
+     * @principle Enforces document ownership for writes. Restricts access to a user's own data tree.
+     */
+    match /citizens/{citizenId} {
+      function isOwner(userId) {
+        return request.auth != null && request.auth.uid == userId;
+      }
+
+      allow get: if isOwner(citizenId);
+      allow list: if false;
+      allow create: if isOwner(citizenId) && request.resource.data.id == citizenId;
+      allow update: if isOwner(citizenId) && resource.data.id == citizenId;
+      allow delete: if isOwner(citizenId);
+    }
+
+    /**
+     * @description Enforces path-based ownership for admin profiles. Only the authenticated user with a matching UID can read or write their profile data.
+     * @path /admins/{adminId}
+     * @allow (create, update, delete) - Authenticated user with UID 'admin123' creates a profile at /admins/admin123
+     * @allow (get, list) - Authenticated user with UID 'admin123' reads their profile at /admins/admin123
+     * @deny (create, update, delete) - Authenticated user with UID 'user456' attempts to create/update/delete a profile at /admins/admin123
+     * @deny (get, list) - Authenticated user with UID 'user456' attempts to read profile data at /admins/admin123
+     * @principle Enforces document ownership for writes. Restricts access to a user's own data tree.
+     */
+    match /admins/{adminId} {
+       function isOwner(adminId) {
+        return request.auth != null && request.auth.uid == adminId;
+      }
+
+      allow get: if isOwner(adminId);
+      allow list: if false;
+      allow create: if isOwner(adminId) && request.resource.data.id == adminId;
+      allow update: if isOwner(adminId) && resource.data.id == adminId;
+      allow delete: if isOwner(adminId);
+    }
+
+    /**
+     * @description Enforces ownership for reports submitted by citizens.  Citizens can only read, create, update, or delete reports under their own profile. Includes denormalized 'citizenId' for authorization independence.
+     * @path /citizens/{citizenId}/reports/{reportId}
+     * @allow (create, update, delete) - Authenticated user with UID 'user123' creates a report at /citizens/user123/reports/report1, with report.citizenId == 'user123'
+     * @allow (get, list) - Authenticated user with UID 'user123' reads their reports at /citizens/user123/reports/report1
+     * @deny (create, update, delete) - Authenticated user with UID 'user456' attempts to create/update/delete a report at /citizens/user123/reports/report1
+     * @deny (get, list) - Authenticated user with UID 'user456' attempts to read reports data at /citizens/user123/reports/report1
+     * @principle Enforces document ownership for writes. Restricts access to a user's own data tree. Denormalizes `citizenId` into report documents.
+     */
+    match /citizens/{citizenId}/reports/{reportId} {
+      function isOwner(citizenId) {
+        return request.auth != null && request.auth.uid == citizenId;
+      }
+      allow get: if isOwner(citizenId);
+      allow list: if isOwner(citizenId);
+      allow create: if isOwner(citizenId) && request.resource.data.citizenId == citizenId;
+      allow update: if isOwner(citizenId) && resource.data.citizenId == citizenId;
+      allow delete: if isOwner(citizenId);
+    }
+
+    /**
+     * @description Grants admin privileges based on the existence of a document in this collection.  Any user with a document present in this collection is considered an admin.
+     * @path /roles_admin/{uid}
+     * @allow (get) - Authenticated user with UID 'admin123' can check for their admin role at /roles_admin/admin123
+     * @allow (create, update, delete) - Only an existing admin can create/update/delete admin roles.
+     * @deny (create, update, delete) - Authenticated non-admin attempts to create/update/delete an admin role.
+     * @principle Role-based access control. Existence of the document confers admin status.
+     */
+    match /roles_admin/{uid} {
+         function isAdmin() {
+          return exists(/databases/$(database)/documents/roles_admin/$(request.auth.uid));
+        }
+
+      allow get: if request.auth.uid == uid;
+      allow list: if false;
+      allow create: if isAdmin();
+      allow update: if isAdmin();
+      allow delete: if isAdmin();
+    }
+  }
+}
