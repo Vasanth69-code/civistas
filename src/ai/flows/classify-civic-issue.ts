@@ -18,7 +18,19 @@ const classifyCivicIssuePrompt = ai.definePrompt({
   output: {schema: ClassifyCivicIssueOutputSchema},
   prompt: `You are an AI assistant designed to classify civic issues based on images.
 
-Analyze the following image and provide:
+First, determine if the image contains a recognizable civic issue (e.g., Pothole, Streetlight, Garbage, Water, Electrical, Traffic).
+
+If the image DOES NOT contain a civic issue:
+- Set isCivicIssue to false.
+- Set issueType to "Not Applicable".
+- Set title to "Not a Civic Issue".
+- Set description to a brief explanation of why the image is not a civic issue.
+- Set severity to "N/A".
+- Set tags to an empty array.
+
+If the image DOES contain a civic issue:
+- Set isCivicIssue to true.
+- Analyze the image and provide the following:
 - issueType: The type of civic issue (e.g., Pothole, Streetlight, Garbage, Water, Electrical, Traffic).
 - title: A concise title summarizing the issue.
 - description: A detailed description explaining the civic issue.

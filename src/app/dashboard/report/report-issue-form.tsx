@@ -19,10 +19,11 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
 import { Badge } from "@/components/ui/badge";
-import { Bot, Loader2, Upload } from "lucide-react";
+import { Bot, Loader2, Upload, AlertCircle } from "lucide-react";
 import { GoogleMapsLocation, LocationData } from "@/components/GoogleMapsLocation";
 import { LiveCapture } from "@/components/LiveCapture";
 import { addIssueReport } from "@/lib/data";
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 
 const formSchema = z.object({
   title: z.string().min(5, "Title must be at least 5 characters."),
@@ -36,6 +37,7 @@ export default function ReportIssueForm() {
   const [imageDataUri, setImageDataUri] = useState<string | null>(null);
   const [isAnalyzing, setIsAnalyzing] = useState(false);
   const [aiResult, setAiResult] = useState<Partial<ClassifyCivicIssueOutput> | null>(null);
+  const [isSubmittable, setIsSubmittable] = useState(false);
   const router = useRouter();
   const { toast } = useToast();
 
@@ -66,6 +68,7 @@ export default function ReportIssueForm() {
       setImagePreview(URL.createObjectURL(file));
       setImageDataUri(dataUri);
       setAiResult(null); // Reset AI result when new image is uploaded
+      setIsSubmittable(false); // Reset submittable state
     };
     reader.readAsDataURL(file);
   }
@@ -80,16 +83,30 @@ export default function ReportIssueForm() {
       return;
     }
     setIsAnalyzing(true);
+    setIsSubmittable(false);
     try {
       const result = await classifyCivicIssue({ photoDataUri: imageDataUri });
-      form.setValue("title", result.title);
-      form.setValue("description", result.description);
-      form.setValue("severity", result.severity);
       setAiResult(result);
-      toast({
-        title: "Analysis Complete",
-        description: "AI has filled in the details. Please review and submit.",
-      });
+      
+      if (result.isCivicIssue) {
+        form.setValue("title", result.title);
+        form.setValue("description", result.description);
+        if(result.severity !== 'N/A') {
+          form.setValue("severity", result.severity);
+        }
+        setIsSubmittable(true);
+        toast({
+          title: "Analysis Complete",
+          description: "AI has filled in the details. Please review and submit.",
+        });
+      } else {
+        toast({
+          title: "Analysis Result",
+          description: "This does not appear to be a civic issue. Please upload a different image.",
+          variant: "destructive",
+        });
+      }
+
     } catch (error) {
       console.error("AI Analysis Error:", error);
       toast({
@@ -261,6 +278,15 @@ export default function ReportIssueForm() {
                   </div>
                 </div>
               </div>
+               {aiResult && !aiResult.isCivicIssue && (
+                <Alert variant="destructive">
+                  <AlertCircle className="h-4 w-4" />
+                  <AlertTitle>Not a Civic Issue</AlertTitle>
+                  <AlertDescription>
+                    {aiResult.description || "The uploaded image does not appear to be a civic issue. Please upload a different image to proceed."}
+                  </AlertDescription>
+                </Alert>
+              )}
               <FormField
                 control={form.control}
                 name="location"
@@ -275,7 +301,7 @@ export default function ReportIssueForm() {
                 />
 
 
-              <Button type="submit" className="w-full">Submit Report</Button>
+              <Button type="submit" className="w-full" disabled={!isSubmittable}>Submit Report</Button>
             </form>
           </Form>
       </CardContent>

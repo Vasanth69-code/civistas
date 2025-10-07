@@ -10,10 +10,11 @@ export const ClassifyCivicIssueInputSchema = z.object({
 export type ClassifyCivicIssueInput = z.infer<typeof ClassifyCivicIssueInputSchema>;
 
 export const ClassifyCivicIssueOutputSchema = z.object({
-  issueType: z.string().describe('The classified type of civic issue.'),
-  title: z.string().describe('A suggested title for the issue.'),
-  description: z.string().describe('A detailed description of the civic issue.'),
-  severity: z.enum(['Low', 'Medium', 'High', 'Critical']).describe('The severity of the issue.'),
-  tags: z.array(z.string()).describe('Tags categorizing the issue.'),
+  isCivicIssue: z.boolean().describe('Whether the image contains a recognizable civic issue.'),
+  issueType: z.string().describe('The classified type of civic issue. If not a civic issue, return "Not Applicable".'),
+  title: z.string().describe('A suggested title for the issue. If not a civic issue, return "Not a Civic Issue".'),
+  description: z.string().describe('A detailed description of the civic issue. If not a civic issue, explain why.'),
+  severity: z.enum(['Low', 'Medium', 'High', 'Critical', 'N/A']).describe('The severity of the issue. If not applicable, return "N/A".'),
+  tags: z.array(z.string()).describe('Tags categorizing the issue. Return an empty array if not a civic issue.'),
 });
 export type ClassifyCivicIssueOutput = z.infer<typeof ClassifyCivicIssueOutputSchema>;
